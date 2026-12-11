@@ -10,9 +10,8 @@ export interface CalendarEventInput {
     readonly color?: string;
     readonly className: string;
     readonly display?: 'background';
-    readonly editable: boolean;
-    readonly durationEditable?: boolean;
-    readonly startEditable?: boolean;
+    /** Set on a holiday only (never moved); an item leaves it to the calendar's `editable`. */
+    readonly editable?: boolean;
     readonly extendedProps: Readonly<Record<string, unknown>>;
 }
 
@@ -26,8 +25,10 @@ export function itemClassNames(item: Pick<CalendarItem, 'type' | 'status' | 'rec
 }
 
 /**
- * A calendar item as FullCalendar draws it. Whether it may be moved is the calendar's (its `editable` option); the
- * item's own fields travel in `extendedProps`, with `kind: 'item'`, for the host's handlers to read.
+ * A calendar item as FullCalendar draws it. Whether it may be moved is the calendar's (its `editable` option, from
+ * `canEdit`): the event sets no `editable` of its own, since FullCalendar takes an event's over the calendar's and a
+ * person who may only read could then drag it. The item's own fields travel in `extendedProps`, with `kind: 'item'`,
+ * for the host's handlers to read.
  */
 export function itemEvent(item: CalendarItem): CalendarEventInput {
     return {
@@ -38,9 +39,6 @@ export function itemEvent(item: CalendarItem): CalendarEventInput {
         allDay: item.allDay,
         color: item.color ?? undefined,
         className: itemClassNames(item),
-        editable: true,
-        durationEditable: true,
-        startEditable: true,
         extendedProps: {
             kind: 'item',
             description: item.description,

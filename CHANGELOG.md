@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.4 - 2026-12-12
+
+### Fixed
+
+- `itemEvent` sets no `editable`, `startEditable` or `durationEditable` of its own. FullCalendar takes an event's over
+  the calendar's, so a person who may only read could drag an item; the calendar's `editable` (from `canEdit`) now
+  decides alone. `CalendarEventInput.editable` is optional.
+
 ## 0.1.0-alpha.3 - 2026-12-12
 
 ### Changed
