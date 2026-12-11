@@ -1,4 +1,26 @@
+import { allDayDates } from './all-day.js';
+import { shiftDayKey } from './day-key.js';
 import type { CalendarItem, Holiday } from './types.js';
+
+/** The host's words for an item whose title is not shown: they come from the host's own catalogue, never this client's. */
+export interface ItemWords {
+    /** For an item whose details are kept from the reader (`detailsHidden`): "Busy". */
+    readonly busy: string;
+    /** For an item with no title, or one that is only spaces. */
+    readonly untitled: string;
+}
+
+/** What turning a calendar's items into events needs from the host. */
+export interface ItemEventSetup {
+    readonly words: ItemWords;
+    /** The calendar's own zone (its `tz`): an all-day item's dates are read there, never in the person's zone. */
+    readonly calendarZone: string;
+    /**
+     * Set when one view shows several calendars: the event's id is then `<calendarId>/<itemId>`, so items of two
+     * calendars never share one. The item's own id is in `extendedProps.itemId` either way.
+     */
+    readonly calendarId?: string;
+}
 
 /** An event as FullCalendar takes it, the fields this client sets; it fits a renderer's own event input by shape. */
 export interface CalendarEventInput {
@@ -25,22 +47,40 @@ export function itemClassNames(item: Pick<CalendarItem, 'type' | 'status' | 'rec
 }
 
 /**
- * A calendar item as FullCalendar draws it. Whether it may be moved is the calendar's (its `editable` option, from
- * `canEdit`): the event sets no `editable` of its own, since FullCalendar takes an event's over the calendar's and a
- * person who may only read could then drag it. The item's own fields travel in `extendedProps`, with `kind: 'item'`,
- * for the host's handlers to read.
+ * What an item is called on screen: the host's Busy word when its details are kept from the reader, whatever it says;
+ * else the host's untitled word when its title is empty or only spaces; else its title.
  */
-export function itemEvent(item: CalendarItem): CalendarEventInput {
+export function itemTitle(item: Pick<CalendarItem, 'title' | 'detailsHidden'>, words: ItemWords): string {
+    if (item.detailsHidden === true) return words.busy;
+    const title = item.title ?? '';
+    return title.trim() === '' ? words.untitled : title;
+}
+
+/**
+ * A calendar item as FullCalendar draws it.
+ *
+ * - Its title is `itemTitle`'s: Busy for another person's private item, the untitled word for an empty one.
+ * - An all-day item is given as bare dates, its first date and the day after its last (FullCalendar's exclusive end),
+ *   read in the calendar's zone (`allDayDates`), so no display zone can move it to another day. A timed item keeps its
+ *   instants, which FullCalendar shows in the calendar's display zone.
+ * - Whether it may be moved is the calendar's (its `editable` option, from `canEdit`): the event sets no `editable`
+ *   of its own, since FullCalendar takes an event's over the calendar's and a person who may only read could drag it.
+ * - The item's own fields travel in `extendedProps`, with `kind: 'item'` and `itemId`, for the host's handlers.
+ */
+export function itemEvent(item: CalendarItem, setup: ItemEventSetup): CalendarEventInput {
+    const dates = item.allDay ? allDayDates(item, setup.calendarZone) : null;
     return {
-        id: item.id,
-        title: item.title,
-        start: item.start,
-        end: item.end ?? undefined,
+        id: setup.calendarId === undefined ? item.id : `${setup.calendarId}/${item.id}`,
+        title: itemTitle(item, setup.words),
+        start: dates === null ? item.start : dates[0],
+        end: dates === null ? item.end ?? undefined : shiftDayKey(dates[dates.length - 1], 1),
         allDay: item.allDay,
         color: item.color ?? undefined,
         className: itemClassNames(item),
         extendedProps: {
             kind: 'item',
+            itemId: item.id,
+            detailsHidden: item.detailsHidden === true,
             description: item.description,
             location: item.location,
             visibility: item.visibility,

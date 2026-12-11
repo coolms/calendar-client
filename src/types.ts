@@ -23,7 +23,13 @@ export type CalendarView = 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay';
 /** One item of a calendar as the server lists it: an event, a task, an absence... */
 export interface CalendarItem {
     readonly id: string;
-    readonly title: string;
+    /** Null when the server keeps the item's details from the reader (`detailsHidden`). */
+    readonly title: string | null;
+    /**
+     * Whether the item's details are kept from the reader: another person's private item. Its title, description and
+     * place come as null, and it is shown as busy.
+     */
+    readonly detailsHidden?: boolean;
     readonly start: string;
     readonly end?: string | null;
     readonly allDay: boolean;
