@@ -3,9 +3,9 @@ import dayGridPlugin from 'fullcalendar/daygrid';
 import interactionPlugin from 'fullcalendar/interaction';
 import classicTheme from 'fullcalendar/themes/classic';
 import timeGridPlugin from 'fullcalendar/timegrid';
-import { calendarFormats } from './format';
-import type { CalendarPrefs, CalendarRef, CalendarView } from './types';
-import { calendarZone } from './zone';
+import { calendarFormats } from './format.js';
+import type { CalendarPrefs, CalendarRef, CalendarView } from './types.js';
+import { calendarZone } from './zone.js';
 
 /** What the calendar is opened on, and what the person may do in it. */
 export interface CalendarSetup {

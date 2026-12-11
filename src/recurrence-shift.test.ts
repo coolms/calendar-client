@@ -1,4 +1,4 @@
-import { shiftRecurrence } from './recurrence-shift';
+import { shiftRecurrence } from './recurrence-shift.js';
 
 const HOUR = 3_600_000;
 const DAY = 86_400_000;

@@ -6,7 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.2 - 2026-12-12
+
+The first version on the registry.
+
+### Fixed
+
+- The modules import each other with their `.js` extension, so Node itself resolves the package, not only a bundler.
+
 ## 0.1.0-alpha.1 - 2026-12-12
+
+Tagged, never published: its modules imported each other without an extension, which Node does not resolve.
 
 ### Added
 

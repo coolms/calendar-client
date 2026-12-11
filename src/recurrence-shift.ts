@@ -1,4 +1,4 @@
-import { instantOfWall, wallMs } from './series-shift';
+import { instantOfWall, wallMs } from './series-shift.js';
 
 /**
  * A series' recurrence, moved with its start. When all events of a series move by a difference, every date the rule

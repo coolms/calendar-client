@@ -1,4 +1,4 @@
-import { capturedRange, itemDayKey, nextDayRange } from './item-range';
+import { capturedRange, itemDayKey, nextDayRange } from './item-range.js';
 
 /**
  * An all-day item is its dates. Each case is built so the browser's own zone cannot satisfy it: the event's Date is
