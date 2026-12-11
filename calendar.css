@@ -1,0 +1,90 @@
+/*
+ * The calendar's look, one stylesheet for every host: put the class `cms-calendar` on the element the calendar is
+ * drawn into, beside FullCalendar 7's classic theme stylesheet.
+ *
+ * FullCalendar 7 ships no appearance of its own and hashes its class names, so its custom properties are the only
+ * styling API. Binding them to the design tokens (--cms-*) gives both themes from one definition: the tokens already
+ * change under the dark theme. Borders are one step softer than FullCalendar's defaults: a month grid draws a line every
+ * few pixels, and a weight tuned for a white page reads as noise.
+ */
+.cms-calendar {
+    --fc-classic-border: var(--cms-border-light, var(--cms-border));
+    --fc-classic-strong-border: var(--cms-border);
+    --fc-classic-background: var(--cms-surface);
+    --fc-classic-foreground: var(--cms-text);
+    --fc-classic-muted-foreground: var(--cms-text-muted);
+    --fc-classic-faint-foreground: var(--cms-text-secondary, var(--cms-text-muted));
+    --fc-classic-faint: var(--cms-surface-muted, #f3f4f6);
+    --fc-classic-muted: var(--cms-surface-hover, #f3f4f6);
+    --fc-classic-strong: var(--cms-surface-alt, #f3f4f6);
+    --fc-classic-primary: var(--cms-accent);
+    --fc-classic-primary-foreground: var(--cms-accent-fg, #1a1a1a);
+    /* Today and a selection, tinted; the line at the current time. */
+    --fc-classic-today: color-mix(in srgb, var(--cms-accent) 10%, transparent);
+    --fc-classic-highlight: color-mix(in srgb, var(--cms-accent) 22%, transparent);
+    --fc-classic-now: var(--cms-danger, #b91c1c);
+    /* An item with no colour of its own. */
+    --fc-classic-event: var(--cms-accent);
+    --fc-classic-event-contrast: var(--cms-accent-fg, #1a1a1a);
+    /* FullCalendar's own buttons, for a host that shows its toolbar. */
+    --fc-classic-button: var(--cms-btn-bg);
+    --fc-classic-button-border: var(--cms-btn-border);
+    --fc-classic-button-foreground: var(--cms-btn-text);
+    --fc-classic-button-strong: var(--cms-accent);
+    --fc-classic-button-strong-border: var(--cms-accent);
+    --fc-classic-button-outline: var(--cms-focus-ring);
+}
+
+/*
+ * No scrollbars drawn inside the grid. Every FullCalendar 7 class still starts with fc- before its hash, so an
+ * attribute-substring selector reaches them.
+ */
+.cms-calendar [class*='fc-'] {
+    scrollbar-width: none;
+}
+.cms-calendar [class*='fc-']::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+/* A repeating item: diagonal stripes, and the repeat mark after its title. */
+.cms-calendar .fc-ev-recurring {
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent 0,
+        transparent 6px,
+        rgba(255, 255, 255, 0.25) 6px,
+        rgba(255, 255, 255, 0.25) 12px
+    ) !important;
+}
+.cms-calendar .fc-ev-recurring::after {
+    content: '\F4E7'; /* bootstrap-icons: arrow-repeat */
+    font-family: 'bootstrap-icons';
+    margin-left: 4px;
+    opacity: 0.7;
+}
+.cms-calendar .fc-ev-cancelled {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+.cms-calendar .fc-ev-tentative {
+    opacity: 0.75;
+    font-style: italic;
+}
+
+/* A holiday over its day: a day off, or a working day that makes up for one. */
+.cms-calendar .fc-ev-holiday-bg {
+    color: var(--cms-warning-text);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+.cms-calendar .fc-ev-holiday-off {
+    background-color: var(--cms-warning-subtle, #fef3c7);
+}
+.cms-calendar .fc-ev-holiday-working {
+    background-color: var(--cms-success-subtle, #dcfce7);
+}

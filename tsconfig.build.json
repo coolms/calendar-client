@@ -1,0 +1,13 @@
+{
+    // The distributable: declarations and ES modules under dist/, no tests.
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "outDir": "dist",
+        "rootDir": "src",
+        "declaration": true,
+        "sourceMap": true,
+        "noEmit": false,
+        "types": []
+    },
+    "exclude": ["src/**/*.test.ts"]
+}

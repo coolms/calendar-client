@@ -1,0 +1,57 @@
+/** How the person reads times: on a 12-hour clock with AM and PM, or on a 24-hour one. */
+export type TimeFormat = '12h' | '24h';
+
+/** The person's calendar settings, as the server's declared settings give them. */
+export interface CalendarPrefs {
+    readonly timeFormat: TimeFormat;
+    /** A date pattern such as `yyyy-MM-dd`, `dd.MM.yyyy` or `MM/dd/yyyy`: it decides the order days and months are shown in. */
+    readonly dateFormat: string;
+    /** The first day of the week: 0 is Sunday, 1 is Monday. */
+    readonly firstDay: 0 | 1;
+    /** The person's own time zone, or null to take the calendar's. */
+    readonly tz: string | null;
+}
+
+/** The calendar shown: its own time zone, for a calendar that binds one. */
+export interface CalendarRef {
+    readonly tz?: string | null;
+}
+
+/** The three views a calendar is shown in. */
+export type CalendarView = 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay';
+
+/** One item of a calendar as the server lists it: an event, a task, an absence... */
+export interface CalendarItem {
+    readonly id: string;
+    readonly title: string;
+    readonly start: string;
+    readonly end?: string | null;
+    readonly allDay: boolean;
+    readonly color?: string | null;
+    /** The item's kind; it becomes the class `fc-ev-type-<type>`. */
+    readonly type: string;
+    /** `tentative` and `cancelled` are drawn apart; anything else as confirmed. */
+    readonly status?: string | null;
+    /** The item's repeat rule, when it repeats. */
+    readonly recurrence?: unknown;
+    readonly description?: string | null;
+    readonly location?: string | null;
+    readonly visibility?: string | null;
+    readonly organizerId?: string | null;
+    readonly originalItemId?: string | null;
+    readonly seriesId?: string | null;
+    readonly parentItemId?: string | null;
+    readonly version?: string | number | null;
+    readonly seriesVersion?: string | number | null;
+    readonly recurrenceInstant?: string | null;
+}
+
+/** One holiday of a calendar's holiday rules, on one day. */
+export interface Holiday {
+    readonly ruleId: string;
+    readonly ruleLabel: string;
+    /** The day, as `YYYY-MM-DD`. */
+    readonly date: string;
+    /** A working day that compensates for a holiday, rather than a day off. */
+    readonly isWorking: boolean;
+}
