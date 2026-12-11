@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.1 - 2026-12-12
+
 ### Added
 
 - `calendarOptions`: the FullCalendar 7 options from a person's calendar settings, the calendar, the view and day to
