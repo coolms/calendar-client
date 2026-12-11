@@ -4,13 +4,18 @@ The CoolMS calendar module's client, without a framework. Every interface that s
 admin, the web workspace, a mobile client) builds its FullCalendar 7 calendar from this one package, so a calendar
 reads the same in each: the same time zone, week start, time and date formats, item classes, holidays and look.
 
-FullCalendar 7 is a peer dependency. The package draws nothing itself and imports no framework.
+The package imports no framework and no FullCalendar renderer, and draws nothing itself. The host passes the plugins of
+the renderer it draws with (`fullcalendar`, the Preact one, or `@fullcalendar/react`), and the options and events this
+package returns fit that renderer's own types by shape.
+
+This is an alpha: npm points `latest` at it, since it is the first version, so a plain install takes it. A stable version
+will move `latest`.
 
 ## What it gives
 
 - `calendarOptions(setup)`: the FullCalendar options from the person's calendar settings (`timeFormat`, `dateFormat`,
-  `firstDay`, `tz`), the calendar, the view and day to open on, and whether the person may edit. The host adds its own
-  events source and handlers.
+  `firstDay`, `tz`), the calendar, the view and day to open on, whether the person may edit, and the host's plugins. The
+  host adds its own events source and handlers.
 - `itemEvent(item)` and `holidayEvent(holiday)`: an item, and a holiday as a background over its day. An item carries
   its kind, status and repeat as classes (`fc-ev-type-<type>`, `fc-ev-tentative`, `fc-ev-cancelled`,
   `fc-ev-recurring`).
@@ -25,13 +30,20 @@ FullCalendar 7 is a peer dependency. The package draws nothing itself and import
 
 ```ts
 import { Calendar } from 'fullcalendar';
+import dayGridPlugin from 'fullcalendar/daygrid';
+import interactionPlugin from 'fullcalendar/interaction';
+import classicTheme from 'fullcalendar/themes/classic';
+import timeGridPlugin from 'fullcalendar/timegrid';
 import { calendarOptions, holidayEvent, itemEvent } from '@coolms/calendar-client';
 import '@coolms/calendar-client/calendar.css';
 import 'fullcalendar/themes/classic/theme.css';
 
 element.classList.add('cms-calendar');
 const calendar = new Calendar(element, {
-    ...calendarOptions({ prefs, calendar: { tz }, view: 'timeGridWeek', date: new Date(), canEdit }),
+    ...calendarOptions({
+        prefs, calendar: { tz }, view: 'timeGridWeek', date: new Date(), canEdit,
+        plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin, classicTheme],
+    }),
     events: (info, success) => load(info.start, info.end).then(({ items, holidays }) =>
         success([...items.map(itemEvent), ...holidays.map(holidayEvent)])),
     eventClick: (arg) => open(arg.event),
