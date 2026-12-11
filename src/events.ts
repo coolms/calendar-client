@@ -1,5 +1,5 @@
 import type { EventInput } from 'fullcalendar';
-import type { CalendarItem, Holiday } from './types';
+import type { CalendarItem, Holiday } from './types.js';
 
 /** The classes an item is drawn with: its kind, and whether it is tentative, cancelled or repeating. */
 export function itemClassNames(item: Pick<CalendarItem, 'type' | 'status' | 'recurrence'>): string {

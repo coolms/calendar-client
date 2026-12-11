@@ -1,4 +1,4 @@
-import { occurrenceSlotOf, rowVersionOf, seriesTargetOf, seriesVersionOf } from './write-versions';
+import { occurrenceSlotOf, rowVersionOf, seriesTargetOf, seriesVersionOf } from './write-versions.js';
 
 /**
  * A change or a delete names the version of the row the event's id names; the actions on a series name the series'.

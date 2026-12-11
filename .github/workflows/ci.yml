@@ -35,6 +35,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Node itself imports the built package
+        run: node --input-type=module -e "const m = await import('./dist/index.js'); if (typeof m.calendarOptions !== 'function') process.exit(1); console.log('CLEAR')"
       - name: The package holds its build and stylesheet, and no test
         run: |
           npm pack --dry-run --json > pack.json

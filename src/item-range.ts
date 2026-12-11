@@ -1,4 +1,4 @@
-import { shiftDayKey } from './day-key';
+import { shiftDayKey } from './day-key.js';
 
 /**
  * An item's start and end as the calendar holds them (2026-10-07). An ALL-DAY item is its DATES -- "2030-03-12", no

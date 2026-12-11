@@ -1,8 +1,8 @@
-import { calendarFormats, clockTime } from './format';
-import { holidayEvent, itemClassNames, itemEvent } from './events';
-import { calendarOptions } from './options';
-import { calendarZone, calendarZoneName } from './zone';
-import type { CalendarItem, CalendarPrefs } from './types';
+import { calendarFormats, clockTime } from './format.js';
+import { holidayEvent, itemClassNames, itemEvent } from './events.js';
+import { calendarOptions } from './options.js';
+import { calendarZone, calendarZoneName } from './zone.js';
+import type { CalendarItem, CalendarPrefs } from './types.js';
 
 const PREFS: CalendarPrefs = { timeFormat: '24h', dateFormat: 'yyyy-MM-dd', firstDay: 1, tz: null };
 

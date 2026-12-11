@@ -1,5 +1,5 @@
 import type { FormatterInput } from 'fullcalendar';
-import type { CalendarPrefs } from './types';
+import type { CalendarPrefs } from './types.js';
 
 /** The format settings a calendar takes from the person's preferences. */
 export interface CalendarFormats {

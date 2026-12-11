@@ -1,4 +1,4 @@
-import { instantOfWall, shiftSeries, stretchSeries, wallMs } from './series-shift';
+import { instantOfWall, shiftSeries, stretchSeries, wallMs } from './series-shift.js';
 
 /**
  * "All events" on a dragged occurrence moves the whole series by the same difference, day and time, and drops nothing.

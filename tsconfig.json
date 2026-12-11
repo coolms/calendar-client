@@ -2,8 +2,8 @@
     // The sources and their Vitest tests (src/**/*.test.ts), plain TypeScript: no framework's compiler.
     "compilerOptions": {
         "target": "ES2022",
-        "module": "ES2022",
-        "moduleResolution": "bundler",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
         "lib": ["ES2022", "DOM", "DOM.Iterable"],
         "strict": true,
         "noImplicitOverride": true,

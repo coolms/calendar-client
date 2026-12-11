@@ -6,7 +6,7 @@ import {
     shiftDayKey,
     utcDayOf,
     weekdayName,
-} from './day-key';
+} from './day-key.js';
 
 /**
  * A day key is a calendar day with no zone attached. Every helper here has to

@@ -1,4 +1,4 @@
-import type { CalendarPrefs, CalendarRef } from './types';
+import type { CalendarPrefs, CalendarRef } from './types.js';
 
 /**
  * The time zone a calendar is drawn in: the person's own, else the calendar's (a shared or team calendar may bind its
