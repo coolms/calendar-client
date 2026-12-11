@@ -53,6 +53,11 @@ describe('events', () => {
         expect(event.extendedProps).toMatchObject({ kind: 'item', seriesId: 's1', parentItemId: null, version: null });
     });
 
+    it('an item sets no editable of its own, so the calendar decides whether it may be moved', () => {
+        const event = itemEvent(item);
+        expect(Object.keys(event).filter(k => /editable/i.test(k))).toEqual([]);
+    });
+
     it('a holiday is a background over its day, never moved, coloured by the stylesheet', () => {
         const off = holidayEvent({ ruleId: 'r1', ruleLabel: 'New Year', date: '2027-01-01', isWorking: false });
         expect(off).toMatchObject({ id: 'holiday:r1:2027-01-01', display: 'background', allDay: true, editable: false });
