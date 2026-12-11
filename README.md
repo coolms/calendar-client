@@ -16,9 +16,13 @@ will move `latest`.
 - `calendarOptions(setup)`: the FullCalendar options from the person's calendar settings (`timeFormat`, `dateFormat`,
   `firstDay`, `tz`), the calendar, the view and day to open on, whether the person may edit, and the host's plugins. The
   host adds its own events source and handlers.
-- `itemEvent(item)` and `holidayEvent(holiday)`: an item, and a holiday as a background over its day. An item carries
-  its kind, status and repeat as classes (`fc-ev-type-<type>`, `fc-ev-tentative`, `fc-ev-cancelled`,
-  `fc-ev-recurring`).
+- `itemEvent(item, { words, calendarZone, calendarId? })` and `holidayEvent(holiday)`: an item, and a holiday as a
+  background over its day. An item carries its kind, status and repeat as classes (`fc-ev-type-<type>`,
+  `fc-ev-tentative`, `fc-ev-cancelled`, `fc-ev-recurring`). Its title is the host's Busy word when its details are
+  kept from the reader (`detailsHidden`), the host's untitled word when it has none, else its own (`itemTitle`). An
+  all-day item is given as bare dates read in the calendar's own zone, its end exclusive (`allDayDates`), so it never
+  moves to another day. With `calendarId`, for a view of several calendars, the event id is `<calendarId>/<itemId>`;
+  the item's id is in `extendedProps.itemId` either way.
 - `calendarZone(prefs, calendar)`: the zone a calendar is shown in: the person's, else the calendar's, else the
   browser's. `calendarZoneName` gives it by name, for words a person reads.
 - `calendarFormats(prefs)` and `clockTime(hour, minute, timeFormat)`: the formats on their own.
@@ -45,7 +49,10 @@ const calendar = new Calendar(element, {
         plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin, classicTheme],
     }),
     events: (info, success) => load(info.start, info.end).then(({ items, holidays }) =>
-        success([...items.map(itemEvent), ...holidays.map(holidayEvent)])),
+        success([
+            ...items.map((item) => itemEvent(item, { words: { busy: t('Busy'), untitled: t('Untitled') }, calendarZone: tz })),
+            ...holidays.map(holidayEvent),
+        ])),
     eventClick: (arg) => open(arg.event),
 });
 calendar.render();

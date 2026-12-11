@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.5 - 2026-12-12
+
+### Changed
+
+- `itemEvent(item, setup)` takes the host's words (`words: { busy, untitled }`) and the calendar's zone
+  (`calendarZone`), and an optional `calendarId` for a view of several calendars (the event id is then
+  `<calendarId>/<itemId>`; `extendedProps.itemId` holds the item's id either way). `CalendarItem.title` may be null and
+  `CalendarItem.detailsHidden` is new.
+
+### Fixed
+
+- An item whose details are kept from the reader is titled with the host's Busy word, and an empty title with its
+  untitled word (`itemTitle`); before, it was drawn with no title.
+- An all-day item is given to FullCalendar as bare dates read in the calendar's own zone, its end exclusive
+  (`allDayDates`, `dateIn`). Before, its instants were read in the person's zone, so for a person west of the
+  calendar's zone it was drawn a day early.
+
 ## 0.1.0-alpha.4 - 2026-12-12
 
 ### Fixed

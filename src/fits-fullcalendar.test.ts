@@ -14,7 +14,7 @@ import { calendarOptions } from './options.js';
 describe('the client fits FullCalendar’s own types', () => {
     it('its options and events are a renderer’s CalendarOptions and EventInput', () => {
         const events: EventInput[] = [
-            itemEvent({ id: 'i', title: 'T', start: '2026-12-14T09:00:00Z', allDay: false, type: 'event' }),
+            itemEvent({ id: 'i', title: 'T', start: '2026-12-14T09:00:00Z', allDay: false, type: 'event' }, { words: { busy: 'Busy', untitled: 'Untitled' }, calendarZone: 'UTC' }),
             holidayEvent({ ruleId: 'r', ruleLabel: 'H', date: '2026-12-25', isWorking: false }),
         ];
         const options: CalendarOptions = {

@@ -1,5 +1,6 @@
 import { calendarFormats, clockTime } from './format.js';
-import { holidayEvent, itemClassNames, itemEvent } from './events.js';
+import { allDayDates, dateIn } from './all-day.js';
+import { holidayEvent, itemClassNames, itemEvent, itemTitle, type ItemEventSetup } from './events.js';
 import { calendarOptions } from './options.js';
 import { calendarZone, calendarZoneName } from './zone.js';
 import type { CalendarItem, CalendarPrefs } from './types.js';
@@ -44,17 +45,63 @@ describe('events', () => {
         id: 'i1', title: 'Review', start: '2026-12-14T09:00:00Z', end: null, allDay: false, type: 'event',
         status: 'tentative', recurrence: { freq: 'weekly' }, seriesId: 's1',
     };
+    const setup: ItemEventSetup = { words: { busy: 'Busy', untitled: 'Untitled' }, calendarZone: 'Europe/Moscow' };
 
     it('an item carries its kind, status and repeat as classes, and its fields for the host', () => {
         expect(itemClassNames(item)).toBe('fc-ev-type-event fc-ev-tentative fc-ev-recurring');
         expect(itemClassNames({ type: 'task', status: 'cancelled', recurrence: null })).toBe('fc-ev-type-task fc-ev-cancelled');
-        const event = itemEvent(item);
+        const event = itemEvent(item, setup);
+        expect(event.id).toBe('i1');
+        expect(event.title).toBe('Review');
+        expect(event.start).toBe('2026-12-14T09:00:00Z');
         expect(event.end).toBeUndefined();
-        expect(event.extendedProps).toMatchObject({ kind: 'item', seriesId: 's1', parentItemId: null, version: null });
+        expect(event.extendedProps).toMatchObject({ kind: 'item', itemId: 'i1', detailsHidden: false, seriesId: 's1', parentItemId: null, version: null });
+    });
+
+    it('an item kept from the reader is Busy whatever it says; an empty title is the untitled word; the words are the host’s', () => {
+        const words = { busy: 'Besetzt', untitled: 'Ohne Titel' };
+        expect(itemTitle({ title: null, detailsHidden: true }, words)).toBe('Besetzt');
+        expect(itemTitle({ title: 'Salary review', detailsHidden: true }, words)).toBe('Besetzt');
+        expect(itemTitle({ title: '   ' }, words)).toBe('Ohne Titel');
+        expect(itemTitle({ title: null }, words)).toBe('Ohne Titel');
+        expect(itemTitle({ title: ' Review ', detailsHidden: false }, words)).toBe(' Review ');
+        const hidden = itemEvent({ ...item, title: null, detailsHidden: true }, setup);
+        expect(hidden.title).toBe('Busy');
+        expect(hidden.extendedProps['detailsHidden']).toBe(true);
+    });
+
+    it('an all-day item covers its start date up to, not including, its end date; with no end, its start date alone', () => {
+        expect(allDayDates({ start: '2026-10-08', end: '2026-10-10' }, 'UTC')).toEqual(['2026-10-08', '2026-10-09']);
+        expect(allDayDates({ start: '2026-10-08', end: null }, 'UTC')).toEqual(['2026-10-08']);
+        expect(allDayDates({ start: '2026-10-08', end: '2026-10-08' }, 'UTC')).toEqual(['2026-10-08']);
+        expect(allDayDates({ start: '2026-12-31', end: '2027-01-02' }, 'UTC')).toEqual(['2026-12-31', '2027-01-01']);
+    });
+
+    it('an all-day instant is read as a date in the calendar’s zone, never UTC: midnight in Moscow is still that day there', () => {
+        expect(dateIn('Europe/Moscow', '2026-10-05T21:00:00Z')).toBe('2026-10-06');
+        expect(dateIn('UTC', '2026-10-05T21:00:00Z')).toBe('2026-10-05');
+        expect(allDayDates({ start: '2026-10-06T00:00:00+03:00', end: '2026-10-07T00:00:00+03:00' }, 'Europe/Moscow')).toEqual(['2026-10-06']);
+        expect(allDayDates({ start: '2026-10-08T00:00:00-07:00', end: '2026-10-10T00:00:00-07:00' }, 'America/Los_Angeles'))
+            .toEqual(['2026-10-08', '2026-10-09']);
+    });
+
+    it('an all-day item reaches FullCalendar as bare dates, its end the day after its last, so no display zone moves it', () => {
+        const allDay = itemEvent({ ...item, allDay: true, start: '2026-10-06T00:00:00+03:00', end: '2026-10-08T00:00:00+03:00' }, setup);
+        expect(allDay.start).toBe('2026-10-06');
+        expect(allDay.end).toBe('2026-10-08');
+        const oneDay = itemEvent({ ...item, allDay: true, start: '2026-10-06T00:00:00+03:00', end: null }, setup);
+        expect(oneDay.start).toBe('2026-10-06');
+        expect(oneDay.end).toBe('2026-10-07');
+    });
+
+    it('with a calendarId, the event id names the calendar too, and the item id stays in extendedProps', () => {
+        const event = itemEvent(item, { ...setup, calendarId: 'c9' });
+        expect(event.id).toBe('c9/i1');
+        expect(event.extendedProps['itemId']).toBe('i1');
     });
 
     it('an item sets no editable of its own, so the calendar decides whether it may be moved', () => {
-        const event = itemEvent(item);
+        const event = itemEvent(item, setup);
         expect(Object.keys(event).filter(k => /editable/i.test(k))).toEqual([]);
     });
 
