@@ -1,35 +1,63 @@
-import type { CalendarOptions } from 'fullcalendar';
-import dayGridPlugin from 'fullcalendar/daygrid';
-import interactionPlugin from 'fullcalendar/interaction';
-import classicTheme from 'fullcalendar/themes/classic';
-import timeGridPlugin from 'fullcalendar/timegrid';
-import { calendarFormats } from './format.js';
+import { calendarFormats, type CalendarEventFormatter, type CalendarFormatter } from './format.js';
 import type { CalendarPrefs, CalendarRef, CalendarView } from './types.js';
 import { calendarZone } from './zone.js';
 
-/** What the calendar is opened on, and what the person may do in it. */
-export interface CalendarSetup {
+/**
+ * What the calendar is opened on, what the person may do in it, and the host's own FullCalendar plugins: the day-grid,
+ * time-grid and interaction plugins and a theme, from the renderer the host draws with (`fullcalendar/daygrid` and the
+ * rest for the Preact renderer, `@fullcalendar/react/daygrid` and the rest for React). This client imports none.
+ */
+export interface CalendarSetup<Plugin> {
     readonly prefs: CalendarPrefs;
     readonly calendar: CalendarRef;
     readonly view: CalendarView;
     readonly date: Date;
     /** Whether the person may add, move and stretch items: selecting and dragging follow it. */
     readonly canEdit: boolean;
+    readonly plugins: readonly Plugin[];
+}
+
+/** The options this client sets; they fit a FullCalendar renderer's own options by shape. */
+export interface CalendarBaseOptions<Plugin> {
+    plugins: Plugin[];
+    initialView: CalendarView;
+    initialDate: Date;
+    headerToolbar: false;
+    timeZone: string;
+    firstDay: 0 | 1;
+    locale: string;
+    slotHeaderFormat: CalendarFormatter;
+    eventTimeFormat: CalendarEventFormatter;
+    views: {
+        dayGridMonth: { dayHeaderFormat: CalendarFormatter };
+        timeGridWeek: { dayHeaderFormat: CalendarFormatter };
+        timeGridDay: { dayHeaderFormat: CalendarFormatter };
+    };
+    expandRows: boolean;
+    height: string;
+    selectable: boolean;
+    selectMirror: boolean;
+    nowIndicator: boolean;
+    navLinks: boolean;
+    navLinkDayClick: CalendarView;
+    weekNumbers: boolean;
+    dayMaxEvents: boolean;
+    editable: boolean;
+    eventResizableFromStart: boolean;
 }
 
 /**
- * The calendar's options, the same for every host: the plugins and the classic theme (FullCalendar 7 ships no look of
- * its own: a theme is a plugin and a stylesheet), the zone, week start, locale and formats from the person's
- * preferences, the three views, and what editing allows. The host adds its own: the events source and the handlers
- * (select, eventClick, eventDrop, eventResize, datesSet, eventDidMount).
+ * The calendar's options, the same for every host: the host's plugins, the zone, week start, locale and formats from the
+ * person's preferences, the three views, and what editing allows. The host adds its own: the events source and the
+ * handlers (select, eventClick, eventDrop, eventResize, datesSet, eventDidMount).
  *
  * The header is the host's own toolbar, so FullCalendar's is off. A click on a day name opens the day with its hours
  * (`timeGridDay`), not FullCalendar's single empty cell (`dayGridDay`).
  */
-export function calendarOptions(setup: CalendarSetup): CalendarOptions {
+export function calendarOptions<Plugin>(setup: CalendarSetup<Plugin>): CalendarBaseOptions<Plugin> {
     const formats = calendarFormats(setup.prefs);
     return {
-        plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin, classicTheme],
+        plugins: [...setup.plugins],
         initialView: setup.view,
         initialDate: setup.date,
         headerToolbar: false,

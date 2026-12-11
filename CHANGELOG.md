@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.3 - 2026-12-12
+
+### Changed
+
+- No FullCalendar import and no peer dependency: `calendarOptions` takes the host's plugins (`plugins`), so a host
+  drawing with `@fullcalendar/react` uses the package as well as one drawing with `fullcalendar`. The options and
+  events are the package's own types (`CalendarBaseOptions`, `CalendarEventInput`, `CalendarFormatter`), which a test
+  holds to FullCalendar's CalendarOptions and EventInput.
+
 ## 0.1.0-alpha.2 - 2026-12-12
 
 The first version on the registry.

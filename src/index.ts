@@ -1,8 +1,8 @@
 export type { CalendarItem, CalendarPrefs, CalendarRef, CalendarView, Holiday, TimeFormat } from './types.js';
 export { calendarZone, calendarZoneName } from './zone.js';
-export { calendarFormats, clockTime, type CalendarFormats } from './format.js';
-export { calendarOptions, type CalendarSetup } from './options.js';
-export { holidayEvent, itemClassNames, itemEvent } from './events.js';
+export { calendarFormats, clockTime, type CalendarEventFormatter, type CalendarFormats, type CalendarFormatter } from './format.js';
+export { calendarOptions, type CalendarBaseOptions, type CalendarSetup } from './options.js';
+export { holidayEvent, itemClassNames, itemEvent, type CalendarEventInput } from './events.js';
 export * from './day-key.js';
 export * from './item-range.js';
 export * from './series-shift.js';

@@ -1,16 +1,32 @@
-import type { FormatterInput } from 'fullcalendar';
 import type { CalendarPrefs } from './types.js';
+
+/** A time a FullCalendar formatter is handed: its hour and minute in the calendar's zone. */
+interface ClockArg {
+    readonly hour: number;
+    readonly minute: number;
+}
+
+/**
+ * A date format as FullCalendar takes one: an object of Intl.DateTimeFormat fields, or a function writing the string
+ * itself. Either fits a FullCalendar renderer's own formatter type by shape.
+ */
+export type CalendarFormatter =
+    | Readonly<Record<string, string | boolean>>
+    | ((arg: { readonly date: ClockArg }) => string);
+
+/** An event's time, written by a function of its start. */
+export type CalendarEventFormatter = (arg: { readonly start: ClockArg }) => string;
 
 /** The format settings a calendar takes from the person's preferences. */
 export interface CalendarFormats {
     /** The time grid's hour labels. */
-    readonly slotHeaderFormat: FormatterInput;
+    readonly slotHeaderFormat: CalendarFormatter;
     /** An event's start time. */
-    readonly eventTimeFormat: FormatterInput;
+    readonly eventTimeFormat: CalendarEventFormatter;
     /** The day headers of the week and day views. */
-    readonly timeGridHeaderFormat: FormatterInput;
+    readonly timeGridHeaderFormat: CalendarFormatter;
     /** The day headers of the month view: the weekday alone. */
-    readonly monthHeaderFormat: FormatterInput;
+    readonly monthHeaderFormat: CalendarFormatter;
     /** The locale that orders day and month the way the person's date format does. */
     readonly locale: 'en-GB' | 'en-US';
     readonly firstDay: 0 | 1;
@@ -35,7 +51,7 @@ export function calendarFormats(prefs: Pick<CalendarPrefs, 'timeFormat' | 'dateF
     const dateFormat = prefs.dateFormat || 'yyyy-MM-dd';
     const dayFirst = dateFormat.startsWith('dd');
     const isoStyle = dateFormat.startsWith('yyyy');
-    const timeGridHeaderFormat: FormatterInput = isoStyle
+    const timeGridHeaderFormat: CalendarFormatter = isoStyle
         ? { weekday: 'short', month: '2-digit', day: '2-digit' }
         : dayFirst
             ? { weekday: 'short', day: 'numeric', month: 'numeric' }
