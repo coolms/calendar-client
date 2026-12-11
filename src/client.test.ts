@@ -67,18 +67,20 @@ describe('calendarOptions', () => {
     const at = new Date('2026-12-14T00:00:00Z');
 
     it('opens on the view and day asked, in the person’s zone, with FullCalendar’s header off', () => {
-        const options = calendarOptions({ prefs: { ...PREFS, tz: 'Europe/Berlin' }, calendar: {}, view: 'timeGridWeek', date: at, canEdit: true });
+        const plugins = [{ name: 'a' }, { name: 'b' }];
+        const options = calendarOptions({ prefs: { ...PREFS, tz: 'Europe/Berlin' }, calendar: {}, view: 'timeGridWeek', date: at, canEdit: true, plugins });
         expect(options).toMatchObject({
             initialView: 'timeGridWeek', initialDate: at, headerToolbar: false, timeZone: 'Europe/Berlin', firstDay: 1,
             navLinkDayClick: 'timeGridDay',
         });
-        expect(options.plugins).toHaveLength(4);
+        expect(options.plugins).toEqual(plugins);
+        expect(options.plugins).not.toBe(plugins);
     });
 
     it('selecting and moving follow whether the person may edit', () => {
-        const reader = calendarOptions({ prefs: PREFS, calendar: {}, view: 'dayGridMonth', date: at, canEdit: false });
+        const reader = calendarOptions({ prefs: PREFS, calendar: {}, view: 'dayGridMonth', date: at, canEdit: false, plugins: [] });
         expect(reader).toMatchObject({ selectable: false, editable: false });
-        const editor = calendarOptions({ prefs: PREFS, calendar: {}, view: 'dayGridMonth', date: at, canEdit: true });
+        const editor = calendarOptions({ prefs: PREFS, calendar: {}, view: 'dayGridMonth', date: at, canEdit: true, plugins: [] });
         expect(editor).toMatchObject({ selectable: true, editable: true });
     });
 });

@@ -1,5 +1,20 @@
-import type { EventInput } from 'fullcalendar';
 import type { CalendarItem, Holiday } from './types.js';
+
+/** An event as FullCalendar takes it, the fields this client sets; it fits a renderer's own event input by shape. */
+export interface CalendarEventInput {
+    readonly id: string;
+    readonly title: string;
+    readonly start: string;
+    readonly end?: string;
+    readonly allDay: boolean;
+    readonly color?: string;
+    readonly className: string;
+    readonly display?: 'background';
+    readonly editable: boolean;
+    readonly durationEditable?: boolean;
+    readonly startEditable?: boolean;
+    readonly extendedProps: Readonly<Record<string, unknown>>;
+}
 
 /** The classes an item is drawn with: its kind, and whether it is tentative, cancelled or repeating. */
 export function itemClassNames(item: Pick<CalendarItem, 'type' | 'status' | 'recurrence'>): string {
@@ -14,7 +29,7 @@ export function itemClassNames(item: Pick<CalendarItem, 'type' | 'status' | 'rec
  * A calendar item as FullCalendar draws it. Whether it may be moved is the calendar's (its `editable` option); the
  * item's own fields travel in `extendedProps`, with `kind: 'item'`, for the host's handlers to read.
  */
-export function itemEvent(item: CalendarItem): EventInput {
+export function itemEvent(item: CalendarItem): CalendarEventInput {
     return {
         id: item.id,
         title: item.title,
@@ -49,7 +64,7 @@ export function itemEvent(item: CalendarItem): EventInput {
  * A holiday as a background over its day, never moved. Its colour is the stylesheet's (`fc-ev-holiday-off` or
  * `fc-ev-holiday-working`, on the design tokens), so both themes draw it from one definition.
  */
-export function holidayEvent(holiday: Holiday): EventInput {
+export function holidayEvent(holiday: Holiday): CalendarEventInput {
     return {
         id: `holiday:${holiday.ruleId}:${holiday.date}`,
         title: holiday.ruleLabel,
