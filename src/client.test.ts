@@ -100,6 +100,15 @@ describe('events', () => {
         expect(event.extendedProps['itemId']).toBe('i1');
     });
 
+    it('an item with no end or no colour has no end or color key at all, never one present as undefined', () => {
+        const bare = itemEvent({ ...item, end: null, color: null }, setup);
+        expect('end' in bare).toBe(false);
+        expect('color' in bare).toBe(false);
+        expect(Object.values(bare).includes(undefined)).toBe(false);
+        const full = itemEvent({ ...item, end: '2026-12-14T10:00:00Z', color: '#0a7' }, setup);
+        expect(full).toMatchObject({ end: '2026-12-14T10:00:00Z', color: '#0a7' });
+    });
+
     it('an item sets no editable of its own, so the calendar decides whether it may be moved', () => {
         const event = itemEvent(item, setup);
         expect(Object.keys(event).filter(k => /editable/i.test(k))).toEqual([]);

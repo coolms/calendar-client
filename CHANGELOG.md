@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.6 - 2026-12-12
+
+### Fixed
+
+- An item with no end or no colour has no `end` or `color` key in its event, never one present as undefined:
+  FullCalendar React 7.0.2 takes a present `color` for a value and draws the event unfilled.
+- The repeat mark in `calendar.css` is a circular arrow drawn by a mask in the text's colour, so it needs no icon font;
+  before, it was a glyph of an icon font the host had to load, and an empty box without it.
+
 ## 0.1.0-alpha.5 - 2026-12-12
 
 ### Changed
