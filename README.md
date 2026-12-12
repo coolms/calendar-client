@@ -26,6 +26,10 @@ will move `latest`.
 - `calendarZone(prefs, calendar)`: the zone a calendar is shown in: the person's, else the calendar's, else the
   browser's. `calendarZoneName` gives it by name, for words a person reads.
 - `calendarFormats(prefs)` and `clockTime(hour, minute, timeFormat)`: the formats on their own.
+- `viewTitle(view, currentStart, currentEnd, zone, language)`: the header's title for the view shown ("May 2026",
+  "May 25 – 31, 2026"), its days read in the zone the calendar is shown in.
+- `seriesChangeLeaves(status, body)` and `dateOnClock(zone, pattern)`: what a refused change of a series would leave
+  behind, read from the server's answer, and each date as the person sees it, for the host's own question.
 - The date helpers for moving and stretching items and series: day keys, item ranges, series and recurrence shifts,
   write versions.
 - `calendar.css`: the look on the design tokens (`--cms-*`), light and dark from one definition.

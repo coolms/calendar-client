@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.9 - 2026-12-12
+
+### Added
+
+- `viewTitle(view, currentStart, currentEnd, zone, language)`: the header's title for the view shown, its days read
+  in the zone given to FullCalendar, so a browser west of that zone no longer titles September "August".
+- `seriesChangeLeaves(status, body)`, `dateOnClock(zone, pattern)` and `formatDayKey(key, pattern)`: what a refused
+  change of a series would leave behind, read from the 409, and each date in the person's pattern as they see it. The
+  question to the person stays in the host's words.
+
+### Changed
+
+- `dateIn` takes `'local'`, the browser's own zone, as `calendarZone` answers it.
+
 ## 0.1.0-alpha.8 - 2026-12-12
 
 ### Changed
