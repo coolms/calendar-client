@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.11 - 2026-12-12
+
+### Added
+
+- `agendaDays(items, from, days, zone, calendarZoneOf)` and `entryDates(entry, zone, calendarZone)`: the days an
+  agenda lists and what falls on each. An all-day item shows on each date it covers, read in its own calendar's zone
+  (one agenda may hold several calendars); a timed one on the date of its start in the zone the calendar is shown in.
+  A day lists all-day items first, then by start, then by title, as the web calendar's agenda does.
+
 ## 0.1.0-alpha.10 - 2026-12-12
 
 ### Added
