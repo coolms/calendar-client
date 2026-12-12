@@ -4,6 +4,21 @@ export { calendarFormats, clockTime, type CalendarEventFormatter, type CalendarF
 export { calendarOptions, type CalendarBaseOptions, type CalendarSetup } from './options.js';
 export { allDayDates, dateIn } from './all-day.js';
 export { agendaDays, entryDates, type AgendaDay, type AgendaEntry } from './agenda.js';
+export {
+    defaultRecurrence,
+    detectPreset,
+    type MonthlyAnchor,
+    presetRecurrence,
+    readRecurrence,
+    recurrenceAnchor,
+    type RecurrenceEnd,
+    type RecurrenceFreq,
+    type RecurrencePresetKey,
+    type RecurrenceState,
+    seriesZone,
+    type WeekdayCode,
+    writeRecurrence,
+} from './repeat-rule.js';
 export { dateOnClock, formatDayKey, SERIES_CHANGE_LEAVES_OCCURRENCES, seriesChangeLeaves, type LeftException, type SeriesChangeLeaves } from './series-change.js';
 export { viewTitle } from './view-title.js';
 export { dropPlan, openTarget, stretchPlan, type DraggedItem, type MovePlan } from './move-plan.js';
