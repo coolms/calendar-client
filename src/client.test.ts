@@ -37,6 +37,9 @@ describe('calendarFormats', () => {
         expect(calendarFormats({ ...PREFS, dateFormat: 'dd.MM.yyyy' }).timeGridHeaderFormat)
             .toEqual({ weekday: 'short', day: 'numeric', month: 'numeric' });
         expect(calendarFormats({ ...PREFS, firstDay: 0 }).firstDay).toBe(0);
+        // A locale whose week starts on Saturday: the week starts there, with no override in the host.
+        expect(calendarFormats({ ...PREFS, firstDay: 6 }).firstDay).toBe(6);
+        expect(calendarOptions({ prefs: { ...PREFS, firstDay: 6 }, calendar: {}, view: 'timeGridWeek', date: new Date(0), canEdit: false, plugins: [] }).firstDay).toBe(6);
     });
 });
 

@@ -2,12 +2,15 @@
 export type TimeFormat = '12h' | '24h';
 
 /** The person's calendar settings, as the server's declared settings give them. */
+/** A day of the week as FullCalendar numbers it: 0 Sunday, 1 Monday, up to 6 Saturday. */
+export type WeekDay = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
 export interface CalendarPrefs {
     readonly timeFormat: TimeFormat;
     /** A date pattern such as `yyyy-MM-dd`, `dd.MM.yyyy` or `MM/dd/yyyy`: it decides the order days and months are shown in. */
     readonly dateFormat: string;
-    /** The first day of the week: 0 is Sunday, 1 is Monday. */
-    readonly firstDay: 0 | 1;
+    /** The first day of the week, 0 Sunday to 6 Saturday: a locale whose week starts on Saturday takes 6. */
+    readonly firstDay: WeekDay;
     /** The person's own time zone, or null to take the calendar's. */
     readonly tz: string | null;
 }

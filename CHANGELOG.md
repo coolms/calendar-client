@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.8 - 2026-12-12
+
+### Changed
+
+- `CalendarPrefs.firstDay` takes any day of the week, 0 Sunday to 6 Saturday (`WeekDay`), so a host whose locale starts
+  the week on Saturday passes it through instead of overriding the option after the spread.
+
 ## 0.1.0-alpha.7 - 2026-12-12
 
 ### Fixed
