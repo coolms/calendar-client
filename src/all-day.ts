@@ -6,10 +6,13 @@ const BARE_DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** The locale numbers are read through: never one a date is shown in. */
 const NUMBERS_ONLY = 'en-US-u-ca-gregory-nu-latn';
 
-/** The date (YYYY-MM-DD) the clock in `zone` shows at the instant `at`. */
+/**
+ * The date (YYYY-MM-DD) the clock in `zone` shows at the instant `at`. `'local'` is the browser's own zone, as
+ * `calendarZone` names it when neither the person nor the calendar has one.
+ */
 export function dateIn(zone: string, at: string | Date): string {
     const parts = new Intl.DateTimeFormat(NUMBERS_ONLY, {
-        timeZone: zone,
+        timeZone: zone === 'local' ? undefined : zone,
         year: 'numeric',
         month: '2-digit',
         day: '2-digit',
