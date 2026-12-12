@@ -1,5 +1,5 @@
 import { calendarFormats, type CalendarEventFormatter, type CalendarFormatter } from './format.js';
-import type { CalendarPrefs, CalendarRef, CalendarView } from './types.js';
+import type { CalendarPrefs, CalendarRef, CalendarView, WeekDay } from './types.js';
 import { calendarZone } from './zone.js';
 
 /**
@@ -24,7 +24,7 @@ export interface CalendarBaseOptions<Plugin> {
     initialDate: Date;
     headerToolbar: false;
     timeZone: string;
-    firstDay: 0 | 1;
+    firstDay: WeekDay;
     locale: string;
     slotHeaderFormat: CalendarFormatter;
     eventTimeFormat: CalendarEventFormatter;

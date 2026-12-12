@@ -1,4 +1,4 @@
-import type { CalendarPrefs } from './types.js';
+import type { CalendarPrefs, WeekDay } from './types.js';
 
 /** A time a FullCalendar formatter is handed: its hour and minute in the calendar's zone. */
 interface ClockArg {
@@ -29,7 +29,7 @@ export interface CalendarFormats {
     readonly monthHeaderFormat: CalendarFormatter;
     /** The locale that orders day and month the way the person's date format does. */
     readonly locale: 'en-GB' | 'en-US';
-    readonly firstDay: 0 | 1;
+    readonly firstDay: WeekDay;
 }
 
 /** `h:mm AM` or `HH:mm`, exactly, for an hour and a minute. */
