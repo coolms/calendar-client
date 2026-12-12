@@ -28,6 +28,9 @@ will move `latest`.
 - `calendarFormats(prefs)` and `clockTime(hour, minute, timeFormat)`: the formats on their own.
 - `viewTitle(view, currentStart, currentEnd, zone, language)`: the header's title for the view shown ("May 2026",
   "May 25 – 31, 2026"), its days read in the zone the calendar is shown in.
+- `dropPlan(drag, canEdit)` and `stretchPlan(drag, canEdit)`: what a drag or a stretch asks to be written: nothing (the
+  event goes back), the item with its version, or a series occurrence, whose host asks the person which.
+  `openTarget(drawn)` says what a click opens: the item, and an occurrence's slot.
 - `seriesChangeLeaves(status, body)` and `dateOnClock(zone, pattern)`: what a refused change of a series would leave
   behind, read from the server's answer, and each date as the person sees it, for the host's own question.
 - The date helpers for moving and stretching items and series: day keys, item ranges, series and recurrence shifts,

@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.10 - 2026-12-12
+
+### Added
+
+- `dropPlan(drag, canEdit)` and `stretchPlan(drag, canEdit)`: what a drag or a stretch asks to be written. Nothing
+  when the person may not edit, it is not an item or a time is missing; the item with its version; or a series
+  occurrence at the slot it had, with the series to write (its parent for an occurrence edited on its own) and the
+  series version, for the host to ask this one, this and the following (a drag), or all. An occurrence edited on its
+  own with no recorded slot has none, and goes back.
+- `openTarget(drawn)`: what a click opens, the item and, for an occurrence of a series, its slot; nothing for a holiday.
+
 ## 0.1.0-alpha.9 - 2026-12-12
 
 ### Added
