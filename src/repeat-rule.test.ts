@@ -25,6 +25,10 @@ describe('repeat rule', () => {
         expect(seriesZone({ allDay: false, timeZone: 'Asia/Tokyo' }, 'Europe/Berlin')).toBe('Asia/Tokyo');
         expect(seriesZone({ allDay: false, timeZone: null }, 'Europe/Berlin')).toBe('Europe/Berlin');
         expect(seriesZone({ allDay: false }, 'Europe/Berlin')).toBe('Europe/Berlin');
+        // The server names the clock itself, by its canonical name: it comes first.
+        expect(seriesZone({ allDay: false, effectiveTimeZone: 'Europe/Kyiv', timeZone: 'Europe/Kiev' }, 'UTC')).toBe('Europe/Kyiv');
+        expect(seriesZone({ allDay: false, effectiveTimeZone: 'Asia/Tokyo' }, 'Europe/Berlin')).toBe('Asia/Tokyo');
+        expect(seriesZone({ allDay: true, effectiveTimeZone: null }, 'Europe/Berlin')).toBe('UTC');
     });
 
     it('opens on the start’s weekday, day and month in the series’ zone', () => {

@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.13 - 2026-12-12
+
+### Changed
+
+- `seriesZone` takes the zone the server names for a timed item's clock, `effectiveTimeZone`, before the item's own
+  `timeZone` and its calendar's: the server's answer, by its canonical name, so a host that has not loaded the calendar
+  still reads the series on the right clock.
+
 ## 0.1.0-alpha.12 - 2026-12-12
 
 ### Added
