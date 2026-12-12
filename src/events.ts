@@ -66,16 +66,20 @@ export function itemTitle(item: Pick<CalendarItem, 'title' | 'detailsHidden'>, w
  * - Whether it may be moved is the calendar's (its `editable` option, from `canEdit`): the event sets no `editable`
  *   of its own, since FullCalendar takes an event's over the calendar's and a person who may only read could drag it.
  * - The item's own fields travel in `extendedProps`, with `kind: 'item'` and `itemId`, for the host's handlers.
+ * - An item with no end or no colour has no `end` or `color` key at all: a renderer can take a key present as
+ *   undefined for a value (FullCalendar React 7.0.2 then draws the event unfilled).
  */
 export function itemEvent(item: CalendarItem, setup: ItemEventSetup): CalendarEventInput {
     const dates = item.allDay ? allDayDates(item, setup.calendarZone) : null;
+    const end = dates === null ? item.end ?? undefined : shiftDayKey(dates[dates.length - 1], 1);
+    const color = item.color ?? undefined;
     return {
         id: setup.calendarId === undefined ? item.id : `${setup.calendarId}/${item.id}`,
         title: itemTitle(item, setup.words),
         start: dates === null ? item.start : dates[0],
-        end: dates === null ? item.end ?? undefined : shiftDayKey(dates[dates.length - 1], 1),
+        ...(end === undefined ? {} : { end }),
         allDay: item.allDay,
-        color: item.color ?? undefined,
+        ...(color === undefined ? {} : { color }),
         className: itemClassNames(item),
         extendedProps: {
             kind: 'item',
