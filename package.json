@@ -1,6 +1,6 @@
 {
   "name": "@coolms/calendar-client",
-  "version": "0.1.0-alpha.11",
+  "version": "0.1.0-alpha.12",
   "description": "The CoolMS calendar module's client, without a framework: FullCalendar 7 options from a person's calendar settings, items and holidays as events, the time zone a calendar is shown in, one stylesheet on the design tokens, and the date helpers for moving and stretching items and series.",
   "license": "MIT",
   "author": "CoolMS",

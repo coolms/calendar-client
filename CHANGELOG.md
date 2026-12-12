@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.12 - 2026-12-12
+
+### Added
+
+- The repeat rule: `readRecurrence(spec, dtstart, zone)` and `writeRecurrence(state, zone)` between the RFC 5545 text
+  a server stores and the rule a form edits (each frequency, an interval, an end date or a count, the left-out
+  occurrences); `defaultRecurrence`, `presetRecurrence` and `detectPreset` for the one-click shapes on the start's
+  day. Reading text back is narrow on purpose: text that says more than a form holds reads as null, for the host to
+  keep as it is.
+- `seriesZone(item, calendarZone)`: the zone a series repeats in, as the server expands it: UTC for an all-day series,
+  else the item's own zone, else its calendar's. Every reading of the start and every end date takes it, so a weekly
+  rule falls on the start's weekday there, and an end date is that whole day there, whichever zone the browser is in.
+
 ## 0.1.0-alpha.11 - 2026-12-12
 
 ### Added
