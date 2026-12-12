@@ -58,11 +58,17 @@ const NUMBERS_ONLY = 'en-US-u-ca-gregory-nu-latn';
 
 /**
  * The zone a series repeats in, as the server expands it: an all-day series in UTC, where its dates are stored; a timed
- * one in its own zone, else its calendar's.
+ * one in the zone the server names for its clock (`effectiveTimeZone`), else its own zone, else its calendar's.
  */
-export function seriesZone(item: { readonly allDay: boolean; readonly timeZone?: string | null }, calendarZone: string): string {
+export function seriesZone(
+    item: { readonly allDay: boolean; readonly effectiveTimeZone?: string | null; readonly timeZone?: string | null },
+    calendarZone: string,
+): string {
     if (item.allDay) return 'UTC';
-    return item.timeZone !== undefined && item.timeZone !== null && item.timeZone !== '' ? item.timeZone : calendarZone;
+    for (const zone of [item.effectiveTimeZone, item.timeZone]) {
+        if (zone !== undefined && zone !== null && zone !== '') return zone;
+    }
+    return calendarZone;
 }
 
 /** The weekday, day of the month and month (1 to 12) the clock in `zone` shows at `at`. */

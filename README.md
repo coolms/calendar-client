@@ -30,7 +30,8 @@ will move `latest`.
   "May 25 – 31, 2026"), its days read in the zone the calendar is shown in.
 - `readRecurrence`, `writeRecurrence`, `defaultRecurrence`, `presetRecurrence` and `detectPreset`: a repeat rule as a
   form edits it and the RFC 5545 text a server stores, read and written on the clock of the series' zone
-  (`seriesZone(item, calendarZone)`: UTC for an all-day series, else the item's own zone, else its calendar's).
+  (`seriesZone(item, calendarZone)`: UTC for an all-day series, else the zone the server names for the item's clock,
+  `effectiveTimeZone`, else its own zone, else its calendar's).
 - `agendaDays(items, from, days, zone, calendarZoneOf)`: the agenda's days, an all-day item on each date it covers in
   its calendar's zone, a timed one on its start's date in the zone the calendar is shown in; all-day first, then by
   start, then by title.
