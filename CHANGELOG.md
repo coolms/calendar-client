@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.7 - 2026-12-12
+
+### Fixed
+
+- A holiday's name in `calendar.css` stays on one line, cut with an ellipsis, and clear of a month cell's day number;
+  before, a long name wrapped over the number. In the week and the day it is said once, in the all-day row; the copy
+  behind the hours is colour only, where the name was drawn a second time.
+
 ## 0.1.0-alpha.6 - 2026-12-12
 
 ### Fixed

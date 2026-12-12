@@ -80,14 +80,28 @@
     font-style: italic;
 }
 
-/* A holiday over its day: a day off, or a working day that makes up for one. */
+/* A holiday over its day: a day off, or a working day that makes up for one. The right padding clears a month
+   cell's day number, drawn in the cell's top right corner. */
 .cms-calendar .fc-ev-holiday-bg {
     color: var(--cms-warning-text);
     font-size: 0.7rem;
     font-weight: 600;
-    padding: 2px 4px;
+    padding: 2px 2.5em 2px 4px;
     text-transform: uppercase;
     letter-spacing: 0.02em;
+}
+/* The name on one line, cut with an ellipsis: a long one never runs over the day number. */
+.cms-calendar .fc-ev-holiday-bg > div,
+.cms-calendar .fc-ev-holiday-bg > div > div {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+/* In the week and the day a holiday is drawn twice: in the all-day row and behind the hours. Its name is said once,
+   in the all-day row; behind the hours it is colour only. Only the copy behind the hours sits inside the day's
+   column, the element that carries data-date. */
+.cms-calendar [data-date] .fc-ev-holiday-bg > div {
+    visibility: hidden;
 }
 .cms-calendar .fc-ev-holiday-off {
     background-color: var(--cms-warning-subtle, #fef3c7);
