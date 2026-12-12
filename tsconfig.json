@@ -1,5 +1,6 @@
 {
-    // The sources and their Vitest tests (src/**/*.test.ts), plain TypeScript: no framework's compiler.
+    // The sources, their Vitest tests (src/**/*.test.ts) and the README's example (examples/), plain TypeScript: no
+    // framework's compiler. The example imports the package by its name, which resolves to the sources here.
     "compilerOptions": {
         "target": "ES2022",
         "module": "NodeNext",
@@ -13,7 +14,10 @@
         "skipLibCheck": true,
         "esModuleInterop": true,
         "isolatedModules": true,
-        "types": ["vitest/globals"]
+        "types": ["vitest/globals"],
+        "paths": {
+            "@coolms/calendar-client": ["./src/index.ts"]
+        }
     },
-    "include": ["src/**/*.ts"]
+    "include": ["src/**/*.ts", "examples/**/*.ts"]
 }
