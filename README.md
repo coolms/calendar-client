@@ -28,6 +28,9 @@ will move `latest`.
 - `calendarFormats(prefs)` and `clockTime(hour, minute, timeFormat)`: the formats on their own.
 - `viewTitle(view, currentStart, currentEnd, zone, language)`: the header's title for the view shown ("May 2026",
   "May 25 – 31, 2026"), its days read in the zone the calendar is shown in.
+- `agendaDays(items, from, days, zone, calendarZoneOf)`: the agenda's days, an all-day item on each date it covers in
+  its calendar's zone, a timed one on its start's date in the zone the calendar is shown in; all-day first, then by
+  start, then by title.
 - `dropPlan(drag, canEdit)` and `stretchPlan(drag, canEdit)`: what a drag or a stretch asks to be written: nothing (the
   event goes back), the item with its version, or a series occurrence, whose host asks the person which.
   `openTarget(drawn)` says what a click opens: the item, and an occurrence's slot.
