@@ -5,5 +5,8 @@ export default {
         environment: 'node',
         globals: true,
         include: ['src/**/*.test.ts'],
+        // The stylesheet is read as text by a test (calendar.css?raw); Vitest gives an empty string for CSS it does not
+        // process, so this one file is processed.
+        css: { include: [/calendar\.css/] },
     },
 };

@@ -1,3 +1,4 @@
+import css from '../calendar.css?raw';
 import { calendarFormats, clockTime } from './format.js';
 import { allDayDates, dateIn } from './all-day.js';
 import { holidayEvent, itemClassNames, itemEvent, itemTitle, type ItemEventSetup } from './events.js';
@@ -139,6 +140,12 @@ describe('calendarOptions', () => {
         });
         expect(options.plugins).toEqual(plugins);
         expect(options.plugins).not.toBe(plugins);
+    });
+
+    it('marks a filled block, so a repeating item is striped on blocks only, never across a list row', () => {
+        expect(calendarOptions({ prefs: PREFS, calendar: {}, view: 'timeGridWeek', date: at, canEdit: false, plugins: [] }).blockEventClass).toBe('fc-ev-block');
+        const striped = [...css.matchAll(/([^{}]+)\{[^}]*repeating-linear-gradient/g)].map((rule) => (rule[1] ?? '').replace(/\/\*[\s\S]*?\*\//g, '').trim());
+        expect(striped).toEqual(['.cms-calendar .fc-ev-recurring.fc-ev-block']);
     });
 
     it('selecting and moving follow whether the person may edit', () => {

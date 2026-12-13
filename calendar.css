@@ -48,8 +48,12 @@
     display: none;
 }
 
-/* A repeating item: diagonal stripes, and the repeat mark after its title. */
-.cms-calendar .fc-ev-recurring {
+/*
+ * A repeating item: diagonal stripes on a filled block (`fc-ev-block`, set by calendarOptions), and the repeat mark
+ * after its title everywhere. A list row or a month's dot has no fill, so it gets the mark alone: stripes there read as a
+ * highlight on a dark background.
+ */
+.cms-calendar .fc-ev-recurring.fc-ev-block {
     background-image: repeating-linear-gradient(
         45deg,
         transparent 0,
