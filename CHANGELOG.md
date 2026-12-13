@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.15 - 2026-12-13
+
+### Changed
+
+- The Day view has no today tint: its one column is always the day shown. `calendarOptions` sets FullCalendar's
+  `viewClass` to `cms-view-<type>`, and `calendar.css` clears `--fc-classic-today` under `.cms-view-timeGridDay`. Week
+  and Month keep the tint.
+
 ## 0.1.0-alpha.14 - 2026-12-13
 
 ### Fixed
