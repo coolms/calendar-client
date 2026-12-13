@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.14 - 2026-12-13
+
+### Fixed
+
+- A repeating item's stripes are drawn on filled blocks only (an item in the hours, an all-day bar). `calendarOptions`
+  sets FullCalendar's `blockEventClass` to `fc-ev-block`, and `calendar.css` stripes `.fc-ev-recurring.fc-ev-block`. A
+  list row and a month's dot keep the repeat mark alone: the stripes across a whole list row read as a highlight on a
+  dark background.
+
 ## 0.1.0-alpha.13 - 2026-12-12
 
 ### Changed

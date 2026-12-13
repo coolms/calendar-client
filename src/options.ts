@@ -44,6 +44,7 @@ export interface CalendarBaseOptions<Plugin> {
     dayMaxEvents: boolean;
     editable: boolean;
     eventResizableFromStart: boolean;
+    blockEventClass: string;
 }
 
 /**
@@ -53,6 +54,10 @@ export interface CalendarBaseOptions<Plugin> {
  *
  * The header is the host's own toolbar, so FullCalendar's is off. A click on a day name opens the day with its hours
  * (`timeGridDay`), not FullCalendar's single empty cell (`dayGridDay`).
+ *
+ * A filled block (an item in the hours, an all-day bar) carries `fc-ev-block`, FullCalendar's block class: a repeating
+ * item's stripes are drawn on blocks only, not across a list row or beside a month's dot, where nothing is filled and
+ * the stripes would read as a highlight on a dark background.
  */
 export function calendarOptions<Plugin>(setup: CalendarSetup<Plugin>): CalendarBaseOptions<Plugin> {
     const formats = calendarFormats(setup.prefs);
@@ -82,5 +87,6 @@ export function calendarOptions<Plugin>(setup: CalendarSetup<Plugin>): CalendarB
         dayMaxEvents: true,
         editable: setup.canEdit,
         eventResizableFromStart: true,
+        blockEventClass: 'fc-ev-block',
     };
 }
