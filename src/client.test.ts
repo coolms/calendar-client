@@ -148,6 +148,13 @@ describe('calendarOptions', () => {
         expect(striped).toEqual(['.cms-calendar .fc-ev-recurring.fc-ev-block']);
     });
 
+    it('names each view, so the Day view alone has no today tint', () => {
+        const options = calendarOptions({ prefs: PREFS, calendar: {}, view: 'timeGridDay', date: at, canEdit: false, plugins: [] });
+        expect(options.viewClass({ view: { type: 'timeGridDay' } })).toBe('cms-view-timeGridDay');
+        expect(options.viewClass({ view: { type: 'timeGridWeek' } })).toBe('cms-view-timeGridWeek');
+        expect(css).toMatch(/\.cms-calendar \.cms-view-timeGridDay \{\s*--fc-classic-today: transparent;\s*\}/);
+    });
+
     it('selecting and moving follow whether the person may edit', () => {
         const reader = calendarOptions({ prefs: PREFS, calendar: {}, view: 'dayGridMonth', date: at, canEdit: false, plugins: [] });
         expect(reader).toMatchObject({ selectable: false, editable: false });

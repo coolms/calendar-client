@@ -34,6 +34,10 @@
     --fc-classic-button-strong-border: var(--cms-accent);
     --fc-classic-button-outline: var(--cms-focus-ring);
 }
+/* The Day view's one column is always the day shown: no today tint there. Week and Month keep it. */
+.cms-calendar .cms-view-timeGridDay {
+    --fc-classic-today: transparent;
+}
 
 /*
  * No scrollbars drawn inside the grid. Every FullCalendar 7 class still starts with fc- before its hash, so an

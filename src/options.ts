@@ -45,6 +45,7 @@ export interface CalendarBaseOptions<Plugin> {
     editable: boolean;
     eventResizableFromStart: boolean;
     blockEventClass: string;
+    viewClass: (info: { readonly view: { readonly type: string } }) => string;
 }
 
 /**
@@ -58,6 +59,9 @@ export interface CalendarBaseOptions<Plugin> {
  * A filled block (an item in the hours, an all-day bar) carries `fc-ev-block`, FullCalendar's block class: a repeating
  * item's stripes are drawn on blocks only, not across a list row or beside a month's dot, where nothing is filled and
  * the stripes would read as a highlight on a dark background.
+ *
+ * The view carries `cms-view-<type>` (FullCalendar's `viewClass`), so the stylesheet can tell one view from another:
+ * the Day view has no today tint, since its one column is always the day shown, while Week and Month keep it.
  */
 export function calendarOptions<Plugin>(setup: CalendarSetup<Plugin>): CalendarBaseOptions<Plugin> {
     const formats = calendarFormats(setup.prefs);
@@ -88,5 +92,6 @@ export function calendarOptions<Plugin>(setup: CalendarSetup<Plugin>): CalendarB
         editable: setup.canEdit,
         eventResizableFromStart: true,
         blockEventClass: 'fc-ev-block',
+        viewClass: ({ view }) => `cms-view-${view.type}`,
     };
 }
