@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.16 - 2026-12-16
+
+### Added
+
+- An item is drawn in its own colour, else in its calendar's: `itemEvent` takes `calendarColour`, and gives the text that
+  reads on the colour as `contrastColor`. `calendarColours` gives each calendar its colour, `INVITATIONS_COLOUR` is for
+  events one is invited to, and `itemColour`, `textOn` and `hexColour` are the rule's parts, for a host that draws its own.
+- The package answers to the `default` export condition too, for a bundler or test runner that asks for no `import`.
+
+### Changed
+
+- An item with a colour of its own in hex is drawn with dark or white text, whichever reads better, where it took the
+  stylesheet's before.
+
 ## 0.1.0-alpha.15 - 2026-12-13
 
 ### Changed
