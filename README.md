@@ -25,7 +25,8 @@ will move `latest`.
   the item's id is in `extendedProps.itemId` either way. With `calendarColour`, an item with no colour of its own is drawn
   in that; the text on a colour is dark or white, whichever reads better (`textOn`).
 - `calendarColours(calendars)`: each calendar's colour by its id: the server's where it gives one, else one by its place
-  among the calendars given, which must be every calendar the person has, also where one alone is shown.
+  among the calendars given, which must be every calendar the person has, also where one alone is shown. By place, a calendar made later changes no
+  other's colour; one deleted moves those made after it by a place, and so to another colour.
 - `calendarZone(prefs, calendar)`: the zone a calendar is shown in: the person's, else the calendar's, else the
   browser's. `calendarZoneName` gives it by name, for words a person reads.
 - `calendarFormats(prefs)` and `clockTime(hour, minute, timeFormat)`: the formats on their own.
