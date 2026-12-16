@@ -8,9 +8,12 @@ describe('move plans', () => {
         props: { kind: 'item', itemId: 'i1', version: 4, seriesId: null },
         start: at('2026-11-10T10:00:00Z'),
         end: at('2026-11-10T11:00:00Z'),
+        startStr: '2026-11-10T13:00:00+03:00',
+        endStr: '2026-11-10T14:00:00+03:00',
         allDay: false,
         oldProps: { kind: 'item' },
         oldStart: at('2026-11-09T10:00:00Z'),
+        oldAllDay: false,
         ...over,
     });
     const occurrence = (props: Record<string, unknown> = {}, oldProps: Record<string, unknown> = {}): DraggedItem => item({
@@ -27,11 +30,32 @@ describe('move plans', () => {
     });
 
     it('a dragged item is written itself, with its version, its new times and the row it lies in', () => {
-        expect(dropPlan(item({ allDay: true }), true)).toEqual({
+        expect(dropPlan(item(), true)).toEqual({
             kind: 'item', itemId: 'i1', version: 4,
-            start: '2026-11-10T10:00:00.000Z', end: '2026-11-10T11:00:00.000Z', allDay: true,
+            start: '2026-11-10T10:00:00.000Z', end: '2026-11-10T11:00:00.000Z', allDay: false,
         });
         expect(dropPlan(item({ end: null }), true)).toMatchObject({ kind: 'item', end: null });
+    });
+
+    // Drawn in Moscow: the midnight of 10 November there is the evening of the 9th in UTC.
+    const allDay = (over: Partial<DraggedItem> = {}): DraggedItem => item({
+        start: at('2026-11-09T21:00:00Z'), end: at('2026-11-11T21:00:00Z'), startStr: '2026-11-10', endStr: '2026-11-12',
+        allDay: true, oldAllDay: true, ...over,
+    });
+
+    it('an all-day item is written with its dates, the end exclusive, whatever the zone it is drawn in', () => {
+        expect(dropPlan(allDay(), true)).toEqual({ kind: 'item', itemId: 'i1', version: 4, start: '2026-11-10', end: '2026-11-12', allDay: true });
+        expect(dropPlan(allDay({ end: null, endStr: '' }), true)).toMatchObject({ start: '2026-11-10', end: null });
+        expect(stretchPlan(allDay(), true)).toEqual({ kind: 'item', itemId: 'i1', version: 4, end: '2026-11-12', allDay: true });
+        const { props, oldProps } = occurrence();
+        expect(dropPlan(allDay({ props, oldProps }), true)).toMatchObject({ kind: 'series', start: '2026-11-10', end: '2026-11-12', allDay: true });
+        expect(stretchPlan(allDay({ props, oldProps }), true)).toMatchObject({ kind: 'series', start: '2026-11-10', end: '2026-11-12', allDay: true });
+    });
+
+    it('an item dragged between the all-day row and the hours, which has no end then, is written a day or an hour long', () => {
+        expect(dropPlan(allDay({ end: null, endStr: '', oldAllDay: false, startStr: '2026-12-31' }), true)).toMatchObject({ start: '2026-12-31', end: '2027-01-01', allDay: true });
+        expect(dropPlan(item({ end: null, endStr: '', oldAllDay: true }), true))
+            .toMatchObject({ start: '2026-11-10T10:00:00.000Z', end: '2026-11-10T11:00:00.000Z', allDay: false });
     });
 
     it('a stretched item keeps its start: only its end and its row are written', () => {
@@ -48,7 +72,7 @@ describe('move plans', () => {
     it('a dragged occurrence of a series asks which, at the slot it had before the drag, with the series version', () => {
         expect(dropPlan(occurrence(), true)).toEqual({
             kind: 'series', how: 'move', targetId: 'i1', instant: '2026-11-09T10:00:00.000Z',
-            start: '2026-11-10T10:00:00.000Z', end: '2026-11-10T11:00:00.000Z', seriesVersion: 9,
+            start: '2026-11-10T10:00:00.000Z', end: '2026-11-10T11:00:00.000Z', allDay: false, seriesVersion: 9,
         });
     });
 

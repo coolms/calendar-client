@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed
+
+- `DraggedItem` takes FullCalendar's `startStr` and `endStr`, and `oldAllDay`: a host passes them to `dropPlan` and `stretchPlan`.
+- A `series` plan says whether the occurrence now lies in the all-day row (`allDay`).
+
+### Fixed
+
+- An all-day item dragged or stretched is written with its dates, not with a midnight as an instant, which named the day
+  before where the calendar's own zone lies west of the one it is drawn in.
+- An item dragged between the all-day row and the hours is written with the length it is drawn with, a day or an hour;
+  its end was left as it had been.
+
 ## 0.1.0-alpha.17 - 2026-12-16
 
 ### Fixed
