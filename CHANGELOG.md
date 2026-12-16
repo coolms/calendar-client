@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.17 - 2026-12-16
+
 ### Fixed
 
 - The chosen view's button in FullCalendar's own toolbar reads in the dark theme: its text, light there, stood on the accent.
