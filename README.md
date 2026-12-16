@@ -16,13 +16,17 @@ will move `latest`.
 - `calendarOptions(setup)`: the FullCalendar options from the person's calendar settings (`timeFormat`, `dateFormat`,
   `firstDay`, `tz`), the calendar, the view and day to open on, whether the person may edit, and the host's plugins. The
   host adds its own events source and handlers.
-- `itemEvent(item, { words, calendarZone, calendarId? })` and `holidayEvent(holiday)`: an item, and a holiday as a
+- `itemEvent(item, { words, calendarZone, calendarId?, calendarColour? })` and `holidayEvent(holiday)`: an item, and a holiday as a
   background over its day. An item carries its kind, status and repeat as classes (`fc-ev-type-<type>`,
   `fc-ev-tentative`, `fc-ev-cancelled`, `fc-ev-recurring`). Its title is the host's Busy word when its details are
   kept from the reader (`detailsHidden`), the host's untitled word when it has none, else its own (`itemTitle`). An
   all-day item is given as bare dates read in the calendar's own zone, its end exclusive (`allDayDates`), so it never
   moves to another day. With `calendarId`, for a view of several calendars, the event id is `<calendarId>/<itemId>`;
-  the item's id is in `extendedProps.itemId` either way.
+  the item's id is in `extendedProps.itemId` either way. With `calendarColour`, an item with no colour of its own is drawn
+  in that; the text on a colour is dark or white, whichever reads better (`textOn`).
+- `calendarColours(calendars)`: each calendar's colour by its id: the server's where it gives one, else one by its place
+  among the calendars given, which must be every calendar the person has, also where one alone is shown. By place, a calendar made later changes no
+  other's colour; one deleted moves those made after it by a place, and so to another colour.
 - `calendarZone(prefs, calendar)`: the zone a calendar is shown in: the person's, else the calendar's, else the
   browser's. `calendarZoneName` gives it by name, for words a person reads.
 - `calendarFormats(prefs)` and `clockTime(hour, minute, timeFormat)`: the formats on their own.

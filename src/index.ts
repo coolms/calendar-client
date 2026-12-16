@@ -22,6 +22,7 @@ export {
 export { dateOnClock, formatDayKey, SERIES_CHANGE_LEAVES_OCCURRENCES, seriesChangeLeaves, type LeftException, type SeriesChangeLeaves } from './series-change.js';
 export { viewTitle } from './view-title.js';
 export { dropPlan, openTarget, stretchPlan, type DraggedItem, type MovePlan } from './move-plan.js';
+export { calendarColours, hexColour, INVITATIONS_COLOUR, itemColour, textOn } from './colours.js';
 export { holidayEvent, itemClassNames, itemEvent, itemTitle, type CalendarEventInput, type ItemEventSetup, type ItemWords } from './events.js';
 export * from './day-key.js';
 export * from './item-range.js';
