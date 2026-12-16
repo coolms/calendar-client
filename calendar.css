@@ -34,6 +34,10 @@
     --fc-classic-button-strong-border: var(--cms-accent);
     --fc-classic-button-outline: var(--cms-focus-ring);
 }
+/* The chosen view, and a button under the pointer, are filled with the accent: their text is the one that reads on it. */
+.cms-calendar button:is([aria-pressed='true'], [aria-selected='true'], :enabled:hover, :enabled:active) {
+    --fc-classic-button-foreground: var(--cms-accent-fg, #1a1a1a);
+}
 /* The Day view's one column is always the day shown: no today tint there. Week and Month keep it. */
 .cms-calendar .cms-view-timeGridDay {
     --fc-classic-today: transparent;

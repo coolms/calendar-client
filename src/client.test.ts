@@ -155,6 +155,12 @@ describe('calendarOptions', () => {
         expect(css).toMatch(/\.cms-calendar \.cms-view-timeGridDay \{\s*--fc-classic-today: transparent;\s*\}/);
     });
 
+    it("the chosen view's button, filled with the accent, takes the text that reads on it", () => {
+        const rule = /\.cms-calendar button:is\(([^{]*)\) \{\s*--fc-classic-button-foreground: var\(--cms-accent-fg, #1a1a1a\);\s*\}/.exec(css);
+        expect(rule?.[1]).toContain("[aria-pressed='true']");
+        expect(rule?.[1]).toContain(":enabled:hover");
+    });
+
     it('selecting and moving follow whether the person may edit', () => {
         const reader = calendarOptions({ prefs: PREFS, calendar: {}, view: 'dayGridMonth', date: at, canEdit: false, plugins: [] });
         expect(reader).toMatchObject({ selectable: false, editable: false });
