@@ -30,7 +30,7 @@ describe('moving a whole series by one occurrence\'s move', () => {
 
         const moved = shiftSeries(daily, occurrence, '2026-10-30T08:00:00.000Z', 'Europe/Berlin');
 
-        // Two days later, still 09:00 Berlin -- 08:00Z, past the change. Forty-eight hours would have given 07:00Z,
+        // Two days later, still 09:00 Berlin: 08:00Z, past the change. Forty-eight hours would have given 07:00Z,
         // 08:00 on the wall clock.
         expect(moved).toEqual({ start: '2026-10-26T08:00:00.000Z', end: '2026-10-26T09:00:00.000Z' });
     });

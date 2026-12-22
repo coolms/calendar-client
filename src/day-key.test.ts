@@ -11,7 +11,7 @@ import {
 /**
  * A day key is a calendar day with no zone attached. Every helper here has to
  * give the same answer in every browser zone, so each case picks a day whose
- * neighbours cross a month or a year boundary -- the places a zone-shifted
+ * neighbours cross a month or a year boundary: the places a zone-shifted
  * `Date` would move the day.
  */
 describe('day keys', () => {

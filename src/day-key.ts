@@ -1,5 +1,5 @@
 /**
- * Arithmetic on canonical `YYYY-MM-DD` day keys -- the keys
+ * Arithmetic on canonical `YYYY-MM-DD` day keys: the keys
  * `DateTimeFormatService.dayKey()` hands out for an instant in the PERSON's
  * timezone.
  *
@@ -40,7 +40,7 @@ export function localDayKey(d: Date): string {
 }
 
 /**
- * A browser-local `Date` at local midnight of the day `key` names -- for a
+ * A browser-local `Date` at local midnight of the day `key` names, for a
  * widget that speaks local Dates and reads only Y-M-D from them (the
  * mini-calendar).
  */

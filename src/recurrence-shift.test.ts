@@ -63,7 +63,7 @@ describe('moving a series\' recurrence with its start', () => {
 
         it('every other week, the week\'s first day turns with the weekdays', () => {
             // Monday and Sunday every other week, counted from Monday: moved a day, Tuesday and Monday every other
-            // week counted from Tuesday -- so the Monday stays in the same fortnight as the Tuesday before it.
+            // week counted from Tuesday, so the Monday stays in the same fortnight as the Tuesday before it.
             expect(moved('RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO,SU', '2026-11-02T09:00:00.000Z', DAY))
                 .toBe('RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=TU,MO;WKST=TU');
             expect(moved('RRULE:FREQ=WEEKLY;INTERVAL=2;WKST=SU;BYDAY=MO', '2026-11-02T09:00:00.000Z', -DAY))
