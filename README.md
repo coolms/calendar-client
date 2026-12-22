@@ -31,7 +31,7 @@ will move `latest`.
   browser's. `calendarZoneName` gives it by name, for words a person reads.
 - `calendarFormats(prefs)` and `clockTime(hour, minute, timeFormat)`: the formats on their own.
 - `viewTitle(view, currentStart, currentEnd, zone, language)`: the header's title for the view shown ("May 2026",
-  "May 25 – 31, 2026"), its days read in the zone the calendar is shown in.
+  "May 25 - 31, 2026"), its days read in the zone the calendar is shown in.
 - `readRecurrence`, `writeRecurrence`, `defaultRecurrence`, `presetRecurrence` and `detectPreset`: a repeat rule as a
   form edits it and the RFC 5545 text a server stores, read and written on the clock of the series' zone
   (`seriesZone(item, calendarZone)`: UTC for an all-day series, else the zone the server names for the item's clock,
