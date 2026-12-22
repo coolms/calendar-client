@@ -1,6 +1,6 @@
 /**
  * Moving every occurrence of a series by what one of them was moved. "All events" on a dragged occurrence moves the
- * whole series by the same difference -- days and time of day -- and drops nothing: the difference is read on the
+ * whole series by the same difference (days and time of day) and drops nothing: the difference is read on the
  * wall clock of the series' zone, and applied to the series' own start and end on that wall clock. A series that runs
  * at 09:00 still runs at 09:00 after being moved across a daylight-saving change, which an hour count would not do.
  */

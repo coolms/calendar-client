@@ -8,8 +8,7 @@ The package imports no framework and no FullCalendar renderer, and draws nothing
 the renderer it draws with (`fullcalendar`, the Preact one, or `@fullcalendar/react`), and the options and events this
 package returns fit that renderer's own types by shape.
 
-This is an alpha: npm points `latest` at it, since it is the first version, so a plain install takes it. A stable version
-will move `latest`.
+This is an alpha. Until a stable version comes, npm's `latest` points at the newest alpha, so a plain install takes it.
 
 ## What it gives
 
@@ -31,7 +30,7 @@ will move `latest`.
   browser's. `calendarZoneName` gives it by name, for words a person reads.
 - `calendarFormats(prefs)` and `clockTime(hour, minute, timeFormat)`: the formats on their own.
 - `viewTitle(view, currentStart, currentEnd, zone, language)`: the header's title for the view shown ("May 2026",
-  "May 25 – 31, 2026"), its days read in the zone the calendar is shown in.
+  or a week's first and last day), its days read in the zone the calendar is shown in.
 - `readRecurrence`, `writeRecurrence`, `defaultRecurrence`, `presetRecurrence` and `detectPreset`: a repeat rule as a
   form edits it and the RFC 5545 text a server stores, read and written on the clock of the series' zone
   (`seriesZone(item, calendarZone)`: UTC for an all-day series, else the zone the server names for the item's clock,

@@ -1,9 +1,9 @@
 /**
- * The versions a write names, read off a drawn event's `extendedProps` -- the list row it was drawn from.
+ * The versions a write names, read off a drawn event's `extendedProps`: the list row it was drawn from.
  *
  * A change or a delete addresses the row the event's id names (its `originalItemId`): a one-off event, a series'
  * base (on a plain occurrence) or an exception (on an edited occurrence). The row's `version` is always the version
- * of exactly that row, so it is what such a write names -- never the series' version, which on an edited occurrence
+ * of exactly that row, so it is what such a write names, never the series' version, which on an edited occurrence
  * is another row's.
  */
 export function rowVersionOf(props: Record<string, unknown>): number | null {
@@ -27,10 +27,10 @@ export function seriesTargetOf(props: Record<string, unknown>, drawnId: string):
 }
 
 /**
- * The slot of the series an occurrence stands for, which a series action names: the server's `recurrenceInstant` --
+ * The slot of the series an occurrence stands for, which a series action names: the server's `recurrenceInstant`:
  * the rule's slot on a plain occurrence (a non-working-day shift can move the start away from it), the replaced slot
  * on an edited one. A server that answers none: a plain occurrence's start, as before; an EDITED occurrence's start is
- * no slot of the series at all, so none -- and nothing is sent (an action at it would make a second exception, skip
+ * no slot of the series at all, so none, and nothing is sent (an action at it would make a second exception, skip
  * nothing, or cut the series at the moved time).
  */
 export function occurrenceSlotOf(props: Record<string, unknown>, start: string | null): string | null {

@@ -3,7 +3,7 @@ import { shiftDayKey, utcDayOf } from './day-key.js';
 import type { CalendarView } from './types.js';
 
 /**
- * The toolbar title for a displayed view ("May 2026", "May 25 – 31, 2026", "Saturday, May 30, 2026") from
+ * The toolbar title for a displayed view ("May 2026", a week's first and last day, "Saturday, May 30, 2026") from
  * FullCalendar's `currentStart` and `currentEnd`.
  *
  * FullCalendar 7 resolves a named `timeZone` itself, so those two are true instants: the moment the period begins in
