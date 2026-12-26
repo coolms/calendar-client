@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added
+
+- `rangeTitle(first, last, language, to)`: the title of a run of days by its two ends, "October 27 to November 25, 2026".
+
+### Changed
+
+- `viewTitle` joins a week's two ends by a word, not by a dash: "May 25 to 31, 2026". A week that crosses a month names
+  its months in full and its year once: "September 28 to October 4, 2026". The word is its new last argument, `to`; an
+  English title says "to" without it, and one in another language is joined as that language joins a range.
+
 ## 0.1.0-alpha.18 - 2026-12-17
 
 ### Changed

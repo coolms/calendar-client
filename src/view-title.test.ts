@@ -1,4 +1,4 @@
-import { viewTitle } from './view-title.js';
+import { rangeTitle, viewTitle } from './view-title.js';
 
 /**
  * FullCalendar 7 hands the host true instants for a named timeZone, the moment a period begins in the zone the calendar
@@ -38,13 +38,16 @@ describe('viewTitle', () => {
 
     it('titles a week inside one month with its first and last day, the exclusive end stepped back', () => {
         const title = viewTitle('timeGridWeek', tokyoMidnight(2026, 9, 7), tokyoMidnight(2026, 9, 14), ZONE, 'en');
-        expect(title).toBe(`${utc(2026, 9, 7, { month: 'long' })} 7 – 13, 2026`);
+        expect(title).toBe('September 7 to 13, 2026');
     });
 
-    it('titles a week that crosses a month with both ends spelled out', () => {
-        const title = viewTitle('timeGridWeek', tokyoMidnight(2026, 9, 28), tokyoMidnight(2026, 10, 5), ZONE, 'en');
-        const fmt: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' };
-        expect(title).toBe(`${utc(2026, 9, 28, fmt)} – ${utc(2026, 10, 4, fmt)}`);
+    it('titles a week that crosses a month or a year with both ends, what they share said once', () => {
+        expect(viewTitle('timeGridWeek', tokyoMidnight(2026, 9, 28), tokyoMidnight(2026, 10, 5), ZONE, 'en')).toBe('September 28 to October 4, 2026');
+        expect(viewTitle('timeGridWeek', tokyoMidnight(2026, 12, 28), tokyoMidnight(2027, 1, 4), ZONE, 'en')).toBe('December 28, 2026 to January 3, 2027');
+    });
+
+    it('joins the ends of a week by the word the host gives', () => {
+        expect(viewTitle('timeGridWeek', tokyoMidnight(2026, 9, 7), tokyoMidnight(2026, 9, 14), ZONE, 'de', 'bis')).toMatch(/^7\.? bis 13\. September 2026$/);
     });
 
     it('writes the names in the interface language, whatever the process’s is', () => {
@@ -63,5 +66,22 @@ describe('viewTitle', () => {
         const opts = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' } as const;
         expect(viewTitle('timeGridDay', start, new Date(2026, 8, 16, 0, 0, 0), 'local', 'en'))
             .toBe(new Date(Date.UTC(2026, 8, 15)).toLocaleString('en', opts));
+    });
+});
+
+describe('rangeTitle', () => {
+    it('says a run of days by its first and last day, with no dash, in the order the language says them', () => {
+        expect(rangeTitle('2026-10-27', '2026-11-25', 'en-GB')).toBe('27 October to 25 November 2026');
+        expect(rangeTitle('2026-10-27', '2026-11-25', 'en-US')).toBe('October 27 to November 25, 2026');
+        expect(rangeTitle('2026-12-26', '2027-01-24', 'en-GB')).toBe('26 December 2026 to 24 January 2027');
+    });
+
+    it('in another language, joins them by the word given, else as that language does', () => {
+        expect(rangeTitle('2026-10-27', '2026-11-25', 'de', 'bis')).toBe('27. Oktober bis 25. November 2026');
+        expect(rangeTitle('2026-10-27', '2026-11-25', 'de')).not.toContain(' to ');
+    });
+
+    it('one day is that day alone', () => {
+        expect(rangeTitle('2026-10-27', '2026-10-27', 'en-GB')).toBe('27 October 2026');
     });
 });
