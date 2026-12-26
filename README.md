@@ -29,8 +29,10 @@ This is an alpha. Until a stable version comes, npm's `latest` points at the new
 - `calendarZone(prefs, calendar)`: the zone a calendar is shown in: the person's, else the calendar's, else the
   browser's. `calendarZoneName` gives it by name, for words a person reads.
 - `calendarFormats(prefs)` and `clockTime(hour, minute, timeFormat)`: the formats on their own.
-- `viewTitle(view, currentStart, currentEnd, zone, language)`: the header's title for the view shown ("May 2026",
-  or a week's first and last day), its days read in the zone the calendar is shown in.
+- `viewTitle(view, currentStart, currentEnd, zone, language, to)`: the header's title for the view shown ("May 2026",
+  "May 25 to 31, 2026"), its days read in the zone the calendar is shown in.
+- `rangeTitle(first, last, language, to)`: the title of any run of days by its first and last day. `to` is the word
+  between them in the interface's language; an English title says "to" without it.
 - `readRecurrence`, `writeRecurrence`, `defaultRecurrence`, `presetRecurrence` and `detectPreset`: a repeat rule as a
   form edits it and the RFC 5545 text a server stores, read and written on the clock of the series' zone
   (`seriesZone(item, calendarZone)`: UTC for an all-day series, else the zone the server names for the item's clock,
