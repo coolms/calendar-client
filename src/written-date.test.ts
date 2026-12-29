@@ -24,6 +24,19 @@ describe('a date in the person\u2019s format', () => {
         expect(writtenDate('2026-01-02', '', 'en')).toBe('2026-01-02');
     });
 
+    it('September has one short name in English, in the title and under it, whichever English is asked for', () => {
+        const day = { date: { marker: new Date('2026-09-29T00:00:00Z') } };
+        for (const [format, whole, dayMonth] of [['dd MMM yyyy', '29 Sep 2026', '29 Sep'], ['MMM d, yyyy', 'Sep 29, 2026', 'Sep 29']] as const) {
+            const options = calendarOptions({ prefs: { timeFormat: '24h', dateFormat: format, firstDay: 1, tz: 'UTC' }, calendar: {}, view: 'timeGridDay', date: new Date(0), canEdit: false, plugins: [] });
+            expect(options.listDayAltFormat(day)).toBe(whole);
+            expect(options.monthStartFormat(day)).toBe(dayMonth);
+            expect(options.views.timeGridDay.dayHeaderFormat(day)).toBe(`Tue ${dayMonth}`);
+            for (const language of ['en', 'en-GB', 'en-US', 'en-u-hc-h23']) {
+                expect(viewTitle('timeGridDay', new Date('2026-09-29T00:00:00Z'), new Date('2026-09-30T00:00:00Z'), 'UTC', language, 'to', format)).toBe(`Tuesday ${whole}`);
+            }
+        }
+    });
+
     it.each(FORMATS)('%s: the calendar writes every date it draws in it, the title included', (format, whole, dayMonth) => {
         const options = calendarOptions({ prefs: { timeFormat: '24h', dateFormat: format, firstDay: 1, tz: 'Asia/Tokyo' }, calendar: {}, view: 'timeGridWeek', date: new Date(0), canEdit: false, plugins: [] });
         // As FullCalendar hands a day over: the clock of the zone shown, as if in UTC.

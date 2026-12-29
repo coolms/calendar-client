@@ -1,5 +1,8 @@
 import { utcDayOf } from './day-key.js';
 
+/** One English for a month's short name: British and American English differ in September alone ("Sept", "Sep"). */
+const monthNames = (language: string): string => (/^en\b/i.test(language) ? 'en-US' : language);
+
 const two = (n: number): string => String(n).padStart(2, '0');
 
 /**
@@ -10,7 +13,7 @@ export function writtenDate(key: string, dateFormat: string, language: string): 
     const day = utcDayOf(key);
     const parts: Record<string, string> = {
         yyyy: key.slice(0, 4),
-        MMM: day.toLocaleDateString(language, { month: 'short', timeZone: 'UTC' }),
+        MMM: day.toLocaleDateString(monthNames(language), { month: 'short', timeZone: 'UTC' }),
         MM: two(day.getUTCMonth() + 1),
         dd: two(day.getUTCDate()),
         d: String(day.getUTCDate()),
