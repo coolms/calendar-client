@@ -1,4 +1,4 @@
-import { calendarFormats, type CalendarEventFormatter, type CalendarFormatter } from './format.js';
+import { calendarFormats, type CalendarDayFormatter, type CalendarEventFormatter, type CalendarFormatter } from './format.js';
 import type { CalendarPrefs, CalendarRef, CalendarView, WeekDay } from './types.js';
 import { calendarZone } from './zone.js';
 
@@ -28,10 +28,13 @@ export interface CalendarBaseOptions<Plugin> {
     locale: string;
     slotHeaderFormat: CalendarFormatter;
     eventTimeFormat: CalendarEventFormatter;
+    listDayAltFormat: CalendarDayFormatter;
+    popoverFormat: CalendarDayFormatter;
+    monthStartFormat: CalendarDayFormatter;
     views: {
         dayGridMonth: { dayHeaderFormat: CalendarFormatter };
-        timeGridWeek: { dayHeaderFormat: CalendarFormatter };
-        timeGridDay: { dayHeaderFormat: CalendarFormatter };
+        timeGridWeek: { dayHeaderFormat: CalendarDayFormatter };
+        timeGridDay: { dayHeaderFormat: CalendarDayFormatter };
     };
     expandRows: boolean;
     height: string;
@@ -52,6 +55,9 @@ export interface CalendarBaseOptions<Plugin> {
  * The calendar's options, the same for every host: the host's plugins, the zone, week start, locale and formats from the
  * person's preferences, the three views, and what editing allows. The host adds its own: the events source and the
  * handlers (select, eventClick, eventDrop, eventResize, datesSet, eventDidMount).
+ *
+ * Every date drawn is written in the person's date format: a column's head, a list's day beside its weekday, the heading
+ * of the items a month's day does not show, the first of the next month.
  *
  * The header is the host's own toolbar, so FullCalendar's is off. A click on a day name opens the day with its hours
  * (`timeGridDay`), not FullCalendar's single empty cell (`dayGridDay`).
@@ -75,6 +81,9 @@ export function calendarOptions<Plugin>(setup: CalendarSetup<Plugin>): CalendarB
         locale: formats.locale,
         slotHeaderFormat: formats.slotHeaderFormat,
         eventTimeFormat: formats.eventTimeFormat,
+        listDayAltFormat: formats.dateFormat,
+        popoverFormat: formats.dateFormat,
+        monthStartFormat: formats.monthStartFormat,
         views: {
             dayGridMonth: { dayHeaderFormat: formats.monthHeaderFormat },
             timeGridWeek: { dayHeaderFormat: formats.timeGridHeaderFormat },

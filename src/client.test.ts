@@ -35,8 +35,8 @@ describe('calendarFormats', () => {
         expect(calendarFormats({ ...PREFS, dateFormat: 'yyyy-MM-dd' }).locale).toBe('en-GB');
         expect(calendarFormats({ ...PREFS, dateFormat: 'dd.MM.yyyy' }).locale).toBe('en-GB');
         expect(calendarFormats({ ...PREFS, dateFormat: 'MM/dd/yyyy' }).locale).toBe('en-US');
-        expect(calendarFormats({ ...PREFS, dateFormat: 'dd.MM.yyyy' }).timeGridHeaderFormat)
-            .toEqual({ weekday: 'short', day: 'numeric', month: 'numeric' });
+        expect(calendarFormats({ ...PREFS, dateFormat: 'd MMM yyyy' }).locale).toBe('en-GB');
+        expect(calendarFormats({ ...PREFS, dateFormat: 'MMM d, yyyy' }).locale).toBe('en-US');
         expect(calendarFormats({ ...PREFS, firstDay: 0 }).firstDay).toBe(0);
         // A locale whose week starts on Saturday: the week starts there, with no override in the host.
         expect(calendarFormats({ ...PREFS, firstDay: 6 }).firstDay).toBe(6);
