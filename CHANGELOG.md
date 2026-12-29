@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added
+
+- `writtenDate(key, dateFormat, language)` and `writtenDayMonth(...)`: a day in the person's date format, whole and without its year.
+- `rangeTitle` and `viewTitle` take the person's `dateFormat` as their last argument: "29.12.2026 to 27.01.2027",
+  "Tuesday 29.12.2026". Without it they answer as before.
+
+### Changed
+
+- `calendarOptions` writes every date the calendar draws in the person's format, not only in its order: the heads of Week
+  and Day ("Tue 29.12"), a list's day, the heading of the items a month's day does not show, the first of the next month.
+- `calendarFormats` has `dateFormat` and `monthStartFormat`, and its `timeGridHeaderFormat` is a function
+  (`CalendarDayFormatter`), no longer an object of `Intl` fields.
+
+### Fixed
+
+- A format that begins with a day without its zero (`d MMM yyyy`) orders days and months day first.
+
 ## 0.1.0-alpha.19 - 2026-12-26
 
 ### Added

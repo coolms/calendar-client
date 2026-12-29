@@ -1,5 +1,6 @@
 import { dateIn } from './all-day.js';
 import { shiftDayKey, utcDayOf } from './day-key.js';
+import { writtenDate } from './written-date.js';
 import type { CalendarView } from './types.js';
 
 /**
@@ -9,8 +10,12 @@ import type { CalendarView } from './types.js';
  *
  * `to` is the word between the ends, in the same language. Without it an English title says "to", and one in another
  * language is joined as that language joins a range.
+ *
+ * With the person's `dateFormat` each end is written whole in it, joined by `to` ("to" when it is left out):
+ * "29.12.2026 to 27.01.2027".
  */
-export function rangeTitle(first: string, last: string, language: string, to?: string): string {
+export function rangeTitle(first: string, last: string, language: string, to?: string, dateFormat?: string): string {
+    if (dateFormat) return first === last ? writtenDate(first, dateFormat, language) : `${writtenDate(first, dateFormat, language)} ${to ?? 'to'} ${writtenDate(last, dateFormat, language)}`;
     const format = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     const whole = format.formatRange(utcDayOf(first), utcDayOf(last));
     const word = to ?? (/^en\b/i.test(language) ? 'to' : null);
@@ -31,17 +36,19 @@ export function rangeTitle(first: string, last: string, language: string, to?: s
  *
  * `currentEnd` is FullCalendar's exclusive end (for the week Mon May 25 to Sun May 31 it names Mon Jun 1), so the last
  * day shown is one day back. `language` is the interface language (a BCP 47 tag): the names are written in it. A week
- * is titled by its two ends, joined by `to` as `rangeTitle` says.
+ * is titled by its two ends, joined by `to` as `rangeTitle` says. With the person's `dateFormat` a day and a week's ends
+ * are written in it ("Tuesday 29.12.2026"); a month, which has no day, keeps its name and year.
  */
-export function viewTitle(view: CalendarView, currentStart: Date, currentEnd: Date, zone: string, language: string, to?: string): string {
+export function viewTitle(view: CalendarView, currentStart: Date, currentEnd: Date, zone: string, language: string, to?: string, dateFormat?: string): string {
     const startKey = dateIn(zone, currentStart);
     const start = utcDayOf(startKey);
 
     if (view === 'timeGridDay') {
+        if (dateFormat) return `${start.toLocaleString(language, { weekday: 'long', timeZone: 'UTC' })} ${writtenDate(startKey, dateFormat, language)}`;
         return start.toLocaleString(language, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
     }
     if (view === 'timeGridWeek') {
-        return rangeTitle(startKey, shiftDayKey(dateIn(zone, currentEnd), -1), language, to);
+        return rangeTitle(startKey, shiftDayKey(dateIn(zone, currentEnd), -1), language, to, dateFormat);
     }
     return start.toLocaleString(language, { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
