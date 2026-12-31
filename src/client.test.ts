@@ -157,6 +157,13 @@ describe('calendarOptions', () => {
         expect(css).toMatch(/\.cms-calendar \.cms-view-timeGridDay \{\s*--fc-classic-today: transparent;\s*\}/);
     });
 
+    it("a list's row names its time and its title, so a long name wraps and the time takes a phone's width no longer", () => {
+        const { views } = calendarOptions({ prefs: PREFS, calendar: {}, view: 'dayGridMonth', date: at, canEdit: false, plugins: [] });
+        expect(views.list).toEqual({ listItemEventTimeClass: 'cms-calendar-list-time', listItemEventTitleClass: 'cms-calendar-list-title' });
+        expect(css).toMatch(/\.cms-calendar \.cms-calendar-list-title \{[^}]*white-space: normal;[^}]*overflow-wrap: anywhere;/);
+        expect(css).toMatch(/@media \(max-width: 599px\) \{\s*\.cms-calendar \.cms-calendar-list-time \{[^}]*width: auto;/);
+    });
+
     it("the chosen view's button, filled with the accent, takes the text that reads on it", () => {
         const rule = /\.cms-calendar button:is\(([^{]*)\) \{\s*--fc-classic-button-foreground: var\(--cms-accent-fg, #1a1a1a\);\s*\}/.exec(css);
         expect(rule?.[1]).toContain("[aria-pressed='true']");
