@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Fixed
+
+- A long name in a list view goes on in the next line instead of being cut, and on a phone (narrower than 600 px) the time
+  takes the width it needs instead of half of the row. `calendarOptions` names the two in every view of the type `list`
+  (`cms-calendar-list-time`, `cms-calendar-list-title`), and `calendar.css` lays them out. A host that builds the options'
+  `views` anew keeps `list` among them.
+
 ## 0.1.0-alpha.21 - 2026-12-31
 
 ### Fixed

@@ -35,6 +35,7 @@ export interface CalendarBaseOptions<Plugin> {
         dayGridMonth: { dayHeaderFormat: CalendarFormatter };
         timeGridWeek: { dayHeaderFormat: CalendarDayFormatter };
         timeGridDay: { dayHeaderFormat: CalendarDayFormatter };
+        list: { listItemEventTimeClass: string; listItemEventTitleClass: string };
     };
     expandRows: boolean;
     height: string;
@@ -73,6 +74,10 @@ export interface CalendarBaseOptions<Plugin> {
  * A button of FullCalendar's own toolbar, for a host that shows it, carries `cms-calendar-button`, and
  * `cms-calendar-button--grouped` where it stands in a group: the classic theme draws its lines at the sides only, and the
  * stylesheet adds the upper and the lower one.
+ *
+ * In a list view (every view of the type `list`, a host's own too) an item's time carries `cms-calendar-list-time` and its
+ * name `cms-calendar-list-title`: the classic theme cuts a long name and gives the time a fixed width, and the stylesheet
+ * lets the name go on in the next line and keeps the time narrow on a phone.
  */
 export function calendarOptions<Plugin>(setup: CalendarSetup<Plugin>): CalendarBaseOptions<Plugin> {
     const formats = calendarFormats(setup.prefs);
@@ -93,6 +98,7 @@ export function calendarOptions<Plugin>(setup: CalendarSetup<Plugin>): CalendarB
             dayGridMonth: { dayHeaderFormat: formats.monthHeaderFormat },
             timeGridWeek: { dayHeaderFormat: formats.timeGridHeaderFormat },
             timeGridDay: { dayHeaderFormat: formats.timeGridHeaderFormat },
+            list: { listItemEventTimeClass: 'cms-calendar-list-time', listItemEventTitleClass: 'cms-calendar-list-title' },
         },
         expandRows: true,
         height: '100%',

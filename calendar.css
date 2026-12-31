@@ -51,6 +51,21 @@
 .cms-calendar .cms-calendar-button--grouped:not(:first-child) {
     border-inline-start-width: 0;
 }
+/*
+ * A list's row: a long name goes on in the next line, never cut. On a phone the time takes what it needs, from the width of
+ * a time on a 12-hour clock up, so that the names still begin in one line; the theme's own width is half of the row there.
+ */
+.cms-calendar .cms-calendar-list-title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 599px) {
+    .cms-calendar .cms-calendar-list-time {
+        width: auto;
+        min-width: 4.75em;
+        max-width: none;
+    }
+}
 /* The Day view's one column is always the day shown: no today tint there. Week and Month keep it. */
 .cms-calendar .cms-view-timeGridDay {
     --fc-classic-today: transparent;
