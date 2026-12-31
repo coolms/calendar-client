@@ -38,6 +38,19 @@
 .cms-calendar button:is([aria-pressed='true'], [aria-selected='true'], :enabled:hover, :enabled:active) {
     --fc-classic-button-foreground: var(--cms-accent-fg, #1a1a1a);
 }
+/*
+ * FullCalendar's classic theme gives a button of its toolbar lines at the sides only: here the upper and the lower one,
+ * in the colour the theme sets for all four, taken from the button's own height. In a group one line stands between two
+ * buttons, not two.
+ */
+.cms-calendar .cms-calendar-button {
+    border-block-style: solid;
+    border-block-width: 1px;
+    padding-block: 7px;
+}
+.cms-calendar .cms-calendar-button--grouped:not(:first-child) {
+    border-inline-start-width: 0;
+}
 /* The Day view's one column is always the day shown: no today tint there. Week and Month keep it. */
 .cms-calendar .cms-view-timeGridDay {
     --fc-classic-today: transparent;
