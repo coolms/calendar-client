@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Fixed
+
+- The buttons of FullCalendar's own toolbar have their upper and lower line again, and one line between two buttons of a
+  group instead of two: the classic theme draws the lines at the sides only. `calendarOptions` gives those buttons
+  `cms-calendar-button` (`buttonClass`), and `calendar.css` draws the lines within the button's height.
+
 ## 0.1.0-alpha.20 - 2026-12-29
 
 ### Added

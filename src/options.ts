@@ -49,6 +49,7 @@ export interface CalendarBaseOptions<Plugin> {
     eventResizableFromStart: boolean;
     blockEventClass: string;
     viewClass: (info: { readonly view: { readonly type: string } }) => string;
+    buttonClass: (info: { readonly buttonGroup: object | null }) => string;
 }
 
 /**
@@ -68,6 +69,10 @@ export interface CalendarBaseOptions<Plugin> {
  *
  * The view carries `cms-view-<type>` (FullCalendar's `viewClass`), so the stylesheet can tell one view from another:
  * the Day view has no today tint, since its one column is always the day shown, while Week and Month keep it.
+ *
+ * A button of FullCalendar's own toolbar, for a host that shows it, carries `cms-calendar-button`, and
+ * `cms-calendar-button--grouped` where it stands in a group: the classic theme draws its lines at the sides only, and the
+ * stylesheet adds the upper and the lower one.
  */
 export function calendarOptions<Plugin>(setup: CalendarSetup<Plugin>): CalendarBaseOptions<Plugin> {
     const formats = calendarFormats(setup.prefs);
@@ -102,5 +107,6 @@ export function calendarOptions<Plugin>(setup: CalendarSetup<Plugin>): CalendarB
         eventResizableFromStart: true,
         blockEventClass: 'fc-ev-block',
         viewClass: ({ view }) => `cms-view-${view.type}`,
+        buttonClass: ({ buttonGroup }) => (buttonGroup === null ? 'cms-calendar-button' : 'cms-calendar-button cms-calendar-button--grouped'),
     };
 }

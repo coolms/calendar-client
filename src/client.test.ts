@@ -152,6 +152,8 @@ describe('calendarOptions', () => {
         const options = calendarOptions({ prefs: PREFS, calendar: {}, view: 'timeGridDay', date: at, canEdit: false, plugins: [] });
         expect(options.viewClass({ view: { type: 'timeGridDay' } })).toBe('cms-view-timeGridDay');
         expect(options.viewClass({ view: { type: 'timeGridWeek' } })).toBe('cms-view-timeGridWeek');
+        expect(options.buttonClass({ buttonGroup: null })).toBe('cms-calendar-button');
+        expect(options.buttonClass({ buttonGroup: {} })).toBe('cms-calendar-button cms-calendar-button--grouped');
         expect(css).toMatch(/\.cms-calendar \.cms-view-timeGridDay \{\s*--fc-classic-today: transparent;\s*\}/);
     });
 
