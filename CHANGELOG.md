@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.0-alpha.21 - 2026-12-31
+
 ### Fixed
 
 - The buttons of FullCalendar's own toolbar have their upper and lower line again, and one line between two buttons of a
